@@ -114,6 +114,6 @@ e.g
 1. Run Cortx-Manager using the Following Command:
 
 ```Text
-[root@VM ~]# systemct start csm-agent
+[root@VM ~]# systemct start csm_agent
 ```
 
