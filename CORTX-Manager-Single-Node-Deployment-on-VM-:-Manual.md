@@ -13,15 +13,13 @@ $ sudo rpm -i http://cortx-storage.colo.seagate.com/releases/cortx/components/gi
 ```text
 $ cat /etc/mahine-id
 ``` 
-e.g
+e.g:
 ```text
 # cat /etc/machine-id
 6b819f883aeeda321a3f66615bcca5c0
 ```
 3. Create a JSON configuration file, which will act as py-utils:confstore back-end.
-```text
-Example Config
-```
+Example Config:
 ```Json
 {
   "cluster": {
