@@ -1,0 +1,121 @@
+# Baseline to be made available:
+1. CentOS 7.8 VM
+2. Consul
+3. Elasticsearch
+
+# Install Cortx-Manager:
+1. Install Cortx-manager and Cortx-cli RPM using the Following Command:
+```text
+$ sudo rpm -i http://cortx-storage.colo.seagate.com/releases/cortx/components/github/main/centos-7.8.2003/dev/csm-agent/72/cortx-cli-1.0.0-72_69e9d598.x86_64.rpm
+$ sudo rpm -i http://cortx-storage.colo.seagate.com/releases/cortx/components/github/main/centos-7.8.2003/dev/csm-agent/72/cortx-csm_agent-1.0.0-72_69e9d598.x86_64.rpm
+```
+2. Fetch Your Machine Id using Following Command:
+```text
+$ cat /etc/mahine-id
+``` 
+e.g
+```text
+# cat /etc/machine-id
+6b819f883aeeda321a3f66615bcca5c0
+```
+3. Create a JSON configuration file, which will act as py-utils:confstore back-end.
+```text
+Example Config
+```
+```Json
+{
+  "cluster": {
+    "cluster_id": "bae4b468-565d-49df-9495-a43a5d89babc",
+    "DEPLOYMENT": {
+      "mode": "DEV"
+    },
+    "server_nodes": {
+      "machine_id": "srvnode-1"
+    },
+    "srvnode-1": {
+      "node_type": "VM"
+    }
+  },
+  "service": {
+    "cortx": {
+      "user": "csm",
+      "secret": "csm"
+    }
+  },
+  "storage": {
+    "type": "virtual"
+  }
+}
+
+```
+### OR
+
+Open the File Present at location 
+```
+/opt/seagate/cortx/csm/templates/csm_setup_conf_template.json
+```
+4. In above JSON replace "machine_id" with the one of your system :from step number 2. So the final output should be something like.
+```Json
+{
+  "cluster": {
+    "cluster_id": "bae4b468-565d-49df-9495-a43a5d89babc",
+    "DEPLOYMENT": {
+      "mode": "DEV"
+    },
+    "server_nodes": {
+      "6b819f883aeeda321a3f66615bcca5c0": "srvnode-1"
+    },
+    "srvnode-1": {
+      "node_type": "VM"
+    }
+  },
+  "service": {
+    "cortx": {
+      "user": "csm",
+      "secret": "csm"
+    }
+  },
+  "storage": {
+    "type": "virtual"
+  }
+}
+```
+
+# Cortx-manager mini Provisioning.
+
+1. Post Install
+```text
+$ sudo csm_setup post_install --config json:/<your_json_file_path>
+```
+e.g
+```text
+[root@VM ~]# csm_setup post_install  --config json:///opt/seagate/cortx/csm/templates/csm_setup_conf_template.json
+:PASS
+```
+2. Config
+```text
+$ sudo csm_setup config --config json:/<your_json_file_path>
+```
+e.g
+```text
+[root@VM ~]# csm_setup config --config json:///opt/seagate/cortx/csm/templates/csm_setup_conf_template.json
+:PASS
+```
+2. Config
+```text
+$ sudo csm_setup init --config json:/<your_json_file_path>
+```
+e.g
+```text
+[root@VM ~]# csm_setup init --config json:///opt/seagate/cortx/csm/templates/csm_setup_conf_template.json
+:PASS
+```
+
+# Start CORTX manager
+
+1. Run Cortx-Manager using the Following Command:
+
+```Text
+[root@VM ~]# systemct start csm-agent
+```
+
