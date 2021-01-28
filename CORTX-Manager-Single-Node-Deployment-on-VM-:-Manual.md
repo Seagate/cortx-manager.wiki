@@ -3,7 +3,7 @@
 2. Consul Version 1.7.8
 3. Elasticsearch Version 6.8.8 Open Source
 
-#Pre-Requisites Installation:
+# Pre-Requisites Installation:
 1. Installing Elasticsearch: 
 
 Please refer the following [installation guide](https://www.elastic.co/guide/en/elasticsearch/reference/6.8/rpm.html).
