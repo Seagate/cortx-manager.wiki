@@ -1,8 +1,21 @@
 # Baseline to be made available:
 1. CentOS 7.8 VM
-2. Consul
-3. Elasticsearch
+2. Consul Version 1.7.8
+3. Elasticsearch Version 6.8.8 Open Source
 
+#Pre-Requisites Installation:
+1. Installing Elasticsearch: 
+
+Please refer the following [installation guide](https://www.elastic.co/guide/en/elasticsearch/reference/6.8/rpm.html).
+
+2. Installing Consul:
+```text
+yum-config-manager --add-repo https://rpm.releases.hashicorp.com/RHEL/hashicorp.repo
+```
+Install using yum command.
+```text
+yum -y install consul-1.7.8 --nogpgcheck
+```
 # Install Cortx-Manager:
 1. Install Cortx-manager and Cortx-cli RPM using the Following Command:
 ```text
