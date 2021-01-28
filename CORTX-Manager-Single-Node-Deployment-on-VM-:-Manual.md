@@ -24,7 +24,7 @@ $ sudo rpm -i http://cortx-storage.colo.seagate.com/releases/cortx/components/gi
 ```
 2. Fetch Your Machine Id using Following Command:
 ```text
-$ cat /etc/mahine-id
+$ cat /etc/machine-id
 ``` 
 e.g:
 ```text
