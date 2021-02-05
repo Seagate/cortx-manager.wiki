@@ -47,9 +47,9 @@ Example Config:
       "node_type": "VM"
     }
   },
-  "service": {
-    "cortx": {
-      "user": "csm",
+  "system": {
+    "service-user": {
+      "name": "csm",
       "secret": "csm"
     }
   },
@@ -57,7 +57,6 @@ Example Config:
     "type": "virtual"
   }
 }
-
 ```
 ### OR
 
@@ -112,7 +111,7 @@ e.g
 [root@VM ~]# csm_setup config --config json:///opt/seagate/cortx/csm/templates/csm_setup_conf_template.json
 :PASS
 ```
-2. Config
+3. Init
 ```text
 $ sudo csm_setup init --config json:/<your_json_file_path>
 ```
@@ -129,4 +128,29 @@ e.g
 ```Text
 [root@VM ~]# systemct start csm_agent
 ```
+# Running Test for CSM
 
+1. CSM test in mini-provisioner can be executed via csm setup command as:
+```text
+$ csm_setup test
+```
+Help Section of the Following Command is Given below as follows.
+
+```text
+$ csm_setup test -h
+usage: csm_setup test [-h] [-t T] [-f F] [-l L] [-o O]
+
+optional arguments:
+  -h, --help  show this help message and exit
+  -t T        Plan File Name that needs to be Executed.
+  -f F        Path of args.yaml.
+  -l L        Path for log file.
+  -o O        Print final result in file return fail if any one of test failed.
+
+```
+Example 
+
+```text
+[root@VM ~]# sudo csm_setup test -t /opt/seagate/cortx/csm/test/plans/self_test.pln -f /opt/seagate/cortx/csm/test/test_data/args.yaml -l /tmp/csm_test -o /tmp/test.out
+:PASS
+```
