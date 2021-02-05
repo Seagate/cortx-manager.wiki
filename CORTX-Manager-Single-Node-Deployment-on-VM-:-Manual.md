@@ -148,8 +148,7 @@ optional arguments:
   -o O        Print final result in file return fail if any one of test failed.
 
 ```
-Example 
-
+e.g
 ```text
 [root@VM ~]# sudo csm_setup test -t /opt/seagate/cortx/csm/test/plans/self_test.pln -f /opt/seagate/cortx/csm/test/test_data/args.yaml -l /tmp/csm_test -o /tmp/test.out
 :PASS
