@@ -126,7 +126,7 @@ e.g
 1. Run Cortx-Manager using the Following Command:
 
 ```Text
-[root@VM ~]# systemct start csm_agent
+[root@VM ~]# systemctl start csm_agent
 ```
 # Running Test for CSM
 
