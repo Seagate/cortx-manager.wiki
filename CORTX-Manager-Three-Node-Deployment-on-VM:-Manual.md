@@ -85,7 +85,7 @@ systemctl restart consul.service
 $ sudo rpm -i http://cortx-storage.colo.seagate.com/releases/cortx/components/github/main/centos-7.8.2003/dev/csm-agent/72/cortx-cli-1.0.0-72_69e9d598.x86_64.rpm
 $ sudo rpm -i http://cortx-storage.colo.seagate.com/releases/cortx/components/github/main/centos-7.8.2003/dev/csm-agent/72/cortx-csm_agent-1.0.0-72_69e9d598.x86_64.rpm
 ```
-2. Fetch Machine Id using Following Command:
+2. Fetch Machine Id from each node using Following Command:
 ```text
 $ cat /etc/machine-id
 ``` 
@@ -104,9 +104,9 @@ Example Config:
       "mode": "DEV"
     },
     "server_nodes": {
-      "machine_id": "srvnode-1",
-      "machine_id": "srvnode-2",
-      "machine_id": "srvnode-3"
+      "machine_id1": "srvnode-1",
+      "machine_id2": "srvnode-2",
+      "machine_id3": "srvnode-3"
     },
     "srvnode-1": {
       "node_type": "VM"
@@ -136,7 +136,7 @@ Open the File Present at location
 ```
 /opt/seagate/cortx/csm/templates/csm_setup_conf_template.json
 ```
-4. In above JSON replace "machine_id" with the one of your system :from step number 2. So the final output should be something like.
+4. In above JSON replace "machine_id1","machine_id2","machine_id3" with the one obtain from above command which is executed on each node. So the final output should be something like.
 ```Json
 {
   "cluster": {
