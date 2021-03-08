@@ -3,6 +3,9 @@
 2. Consul Version 1.7.8
 3. Elasticsearch Version 6.8.8 Open Source
 
+# Install Cortx-Management-Portal:
+Please follow [CORTX Manager Portal Standalone Deployment on VM : Manual](https://github.com/Seagate/cortx-management-portal/wiki/CORTX-Manager-Portal-Standalone-Deployment-on-VM-:-Manual)
+
 # Pre-Requisites Installation:
 ## _**Execute every command on each node**_
 ### 1. Installing Elasticsearch
@@ -48,8 +51,34 @@ Install using yum command.
 ```text
 yum -y install consul-1.7.8 --nogpgcheck
 ```
-# Install Cortx-Management-Portal:
-Please follow [CORTX Manager Portal Standalone Deployment on VM : Manual](https://github.com/Seagate/cortx-management-portal/wiki/CORTX-Manager-Portal-Standalone-Deployment-on-VM-:-Manual)
+Edit `/usr/lib/systemd/system/consul.service` file and add ` -bind=127.0.0.1 -server -bootstrap-expect=1 ` flags.
+consul.service will look like:
+```
+[Unit]
+Description="HashiCorp Consul - A service mesh solution"
+Documentation=https://www.consul.io/
+Requires=network-online.target
+After=network-online.target
+ConditionFileNotEmpty=/etc/consul.d/consul.hcl
+
+[Service]
+User=consul
+Group=consul
+ExecStart=/usr/bin/consul agent -config-dir=/etc/consul.d/ -bind=127.0.0.1 -server -bootstrap-expect=1
+ExecReload=/usr/bin/consul reload
+ExecStop=/usr/bin/consul leave
+KillMode=process
+Restart=on-failure
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+```
+Reload daemon, and restart consul service
+```
+systemctl daemon-reload
+systemctl restart consul.service
+```
 # Install Cortx-Manager:
 1. Install Cortx-manager and Cortx-cli RPM using the Following Command:
 ```text
@@ -75,11 +104,20 @@ Example Config:
       "mode": "DEV"
     },
     "server_nodes": {
-      "machine_id": "srvnode-1"
+      "machine_id": "srvnode-1",
+      "machine_id": "srvnode-2",
+      "machine_id": "srvnode-3"
     },
     "srvnode-1": {
       "node_type": "VM"
+    },
+    "srvnode-2": {
+      "node_type": "VM"
+    },
+    "srvnode-3": {
+      "node_type": "VM"
     }
+
   },
   "system": {
     "service-user": {
