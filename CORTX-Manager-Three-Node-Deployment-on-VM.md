@@ -3,11 +3,10 @@
 2. Consul Version 1.7.8
 3. Elasticsearch Version 6.8.8 Open Source
 
+# Pre-Requisites Installation:
+## _**Execute each command on all the three nodes**_
 # Install Cortx-Management-Portal:
 Please follow [CORTX Manager Portal Standalone Deployment on VM : Manual](https://github.com/Seagate/cortx-management-portal/wiki/CORTX-Manager-Portal-Standalone-Deployment-on-VM-:-Manual)
-
-# Pre-Requisites Installation:
-## _**Execute every command on each node**_
 ### 1. Installing Elasticsearch
 * Java installation is pre-requisite for elasticsearch installation. Check if java is installed: ```java -version``` 
 ```text
@@ -98,11 +97,11 @@ e.g:
 Example Config:
 ```Json
 {
-  "cluster": {
-    "cluster_id": "bae4b468-565d-49df-9495-a43a5d89babc",
-    "DEPLOYMENT": {
+  "DEPLOYMENT": {
       "mode": "DEV"
     },
+  "cluster": {
+    "cluster_id": "bae4b468-565d-49df-9495-a43a5d89babc",
     "server_nodes": {
       "machine_id1": "srvnode-1",
       "machine_id2": "srvnode-2",
