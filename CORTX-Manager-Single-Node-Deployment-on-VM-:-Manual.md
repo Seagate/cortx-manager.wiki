@@ -16,7 +16,7 @@ Install using yum command.
 ```text
 yum -y install consul-1.7.8 --nogpgcheck
 ```
-3. Install cortx-py-utils, python36-cortx-prvsnr using yum command. Example:
+3. Install `cortx-py-utils`, `python36-cortx-prvsnr` using yum command. Example:
 ```
 yum install -y http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/centos-7.8.2003/custom-build-836/cortx_iso/cortx-py-utils-2.0.0-184_6e0ae69.noarch.rpm
 ```
