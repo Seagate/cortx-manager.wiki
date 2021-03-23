@@ -93,84 +93,33 @@ e.g:
 # cat /etc/machine-id
 6b819f883aeeda321a3f66615bcca5c0
 ```
-3. Create a JSON configuration file, which will act as py-utils:confstore back-end.
-Example Config:
-```Json
-{
-  "DEPLOYMENT": {
-      "mode": "DEV"
-    },
-  "cluster": {
-    "cluster_id": "bae4b468-565d-49df-9495-a43a5d89babc",
-    "server_nodes": {
-      "machine_id1": "srvnode-1",
-      "machine_id2": "srvnode-2",
-      "machine_id3": "srvnode-3"
-    },
-    "srvnode-1": {
-      "node_type": "VM"
-    },
-    "srvnode-2": {
-      "node_type": "VM"
-    },
-    "srvnode-3": {
-      "node_type": "VM"
-    }
+3. Create configuration templates for each one of the phase from post_install, prepare, config, init.
+<br />
+ 
+Following is template feilds to be replaced with actual values across all the configuration templates
 
-  },
-  "system": {
-    "service-user": {
-      "name": "csm",
-      "secret": "csm"
-    }
-  },
-  "storage": {
-    "type": "virtual"
-  }
-}
-```
-### OR
+| Template Feilds | Sample Values for feild | Description |
+| --------------- | --------------- | --------------- |
+| TMPL_MACHINE_ID-1 | bdf68ed0efc148ce8d580aef3cc6420c | Machine-id of server-node-1 <br /> Obtained by command `cat /etc/machine-id`|
+| TMPL_MACHINE_ID-2 | 68ed0efc148ce8d580aef3cc6420cbdf | Machine-id of server-node-2 <br /> Obtained by command `cat /etc/machine-id`|
+| TMPL_MACHINE_ID-3 | 8ed0efc148bdf6ce8d580aef3cc6420c | Machine-id of server-node-3 <br /> Obtained by command `cat /etc/machine-id`|
+| TMPL_SERVER_NAME-1 | srvnode-1 | Server name of node-1 |
+| TMPL_SERVER_NAME-2 | srvnode-1 | Server name of node-2 |
+| TMPL_SERVER_NAME-3 | srvnode-1 | Server name of node-3 |
+| TMPL_SERVER_HOSTNAME-1 | ssc-vm-2621.colo.seagate.com | Hostname of node-1 |
+| TMPL_SERVER_HOSTNAME-2 | ssc-vm-2622.colo.seagate.com | Hostname of node-2 |
+| TMPL_SERVER_HOSTNAME-3 | ssc-vm-2623.colo.seagate.com | Hostname of node-3 |
+| TMPL_CLUSTER_ID | c180aef3cc6420ce68eded0efc1480aef3cc64200e8 | CLuster Id |
 
-Open the File Present at location 
-```
-/opt/seagate/cortx/csm/templates/csm_setup_conf_template.json
-```
-4. In above JSON replace "machine_id1","machine_id2","machine_id3" with the one obtain from above command which is executed on each node. So the final output should be something like.
-```Json
-{
-  "cluster": {
-    "cluster_id": "bae4b468-565d-49df-9495-a43a5d89babc",
-    "DEPLOYMENT": {
-      "mode": "DEV"
-    },
-    "server_nodes": {
-      "6b819f883aef66615eda321a03bcca5c": "srvnode-1",
-      "73615bcca5c06f883ab819eeda321a3f": "srvnode-2",
-      "3f66615bcca5c06b819f883aeeda321a": "srvnode-3",
+<br />
+Following table shows the template structure with sample template
 
-    },
-    "srvnode-1": {
-      "node_type": "VM"
-    },
-    "srvnode-2": {
-      "node_type": "VM"
-    },
-    "srvnode-3": {
-      "node_type": "VM"
-    }
-  },
-  "service": {
-    "cortx": {
-      "user": "csm",
-      "secret": "csm"
-    }
-  },
-  "storage": {
-    "type": "virtual"
-  }
-}
-```
-
+| Phase | Template | Template with Sample values |
+| --------------- | --------------- | --------------- |
+| post_install |  {"DEPLOYMENT":{"mode":"dev"},"cortx":{"software":{"csm":{"user":"csm"}}},"server_node":{"TMPL_MACHINE_ID-1":{"type":"VM","storage":{"enclosure_id":"enclosure_id"}},"TMPL_MACHINE_ID-2":{"type":"VM","storage":{"enclosure_id":"enclosure_id"}},"TMPL_MACHINE_ID-3":{"type":"VM","storage":{"enclosure_id":"enclosure_id"}}},"storage_enclosure":{"enclosure_id":{"type":"other"}}} | {"DEPLOYMENT":{"mode":"dev"},"cortx":{"software":{"csm":{"user":"csm"}}},"server_node":{"bdf68ed0efc148ce8d20c580aef3cc64":{"type":"VM","storage":{"enclosure_id":"enclosure_id"}},"c148ce8d580ad0efef3cc6bdf68e420c":{"type":"VM","storage":{"enclosure_id":"enclosure_id"}},"80aef3cc6420cbdf68ed0efc148ce8d5":{"type":"VM","storage":{"enclosure_id":"enclosure_id"}}},"storage_enclosure":{"enclosure_id":{"type":"other"}}} |
+| prepare | {"DEPLOYMENT":{"mode":"dev"},"cortx":{"software":{"csm":{"user":"csm","secret":"csm"},"openldap":{"sgiam":{"user":"sgiamadmin","secret":"ldapadmin"}}}},"server_node":{"TMPL_MACHINE_ID-1":{"type":"VM","name":"TMPL_SERVER_NAME-1","hostname":"TMPL_SERVER_HOSTNAME-1","cluster_id":"cluster_id","storage":{"enclosure_id":"enclosure_id"},"network":{"data":{"roaming_ip":"127.0.0.1","public_fqdn":"localhost"}}},"TMPL_MACHINE_ID-2":{"type":"VM","name":"TMPL_SERVER_NAME-2","hostname":"TMPL_SERVER_HOSTNAME-2","cluster_id":"cluster_id","storage":{"enclosure_id":"enclosure_id"},"network":{"data":{"roaming_ip":"127.0.0.1","public_fqdn":"localhost"}}},"TMPL_MACHINE_ID-3":{"type":"VM","name":"TMPL_SERVER_NAME-3","hostname":"TMPL_SERVER_HOSTNAME-3","cluster_id":"cluster_id","storage":{"enclosure_id":"enclosure_id"},"network":{"data":{"roaming_ip":"127.0.0.1","public_fqdn":"localhost"}}}},"storage_enclosure":{"enclosure_id":{"type":"other"}}} | {"DEPLOYMENT":{"mode":"dev"},"cortx":{"software":{"csm":{"user":"cortxub","secret":"cortxub"},"openldap":{"sgiam":{"user":"sgiamadmin","secret":"ldapadmin"}}}},"server_node":{"bdf68ed0efc148ce8d20c580aef3cc64":{"type":"VM","name":"srvnode-1","hostname":"ssc-vm-2623.colo.seagate.com","cluster_id":"cluster_id","storage":{"enclosure_id":"enclosure_id"},"network":{"data":{"roaming_ip":"127.0.0.1","public_fqdn":"localhost"}}},"c148ce8d580ad0efef3cc6bdf68e420c":{"type":"VM","name":"srvnode-2","hostname":"ssc-vm-2624.colo.seagate.com","cluster_id":"cluster_id","storage":{"enclosure_id":"enclosure_id"},"network":{"data":{"roaming_ip":"127.0.0.1","public_fqdn":"localhost"}}},"80aef3cc6420cbdf68ed0efc148ce8d5":{"type":"VM","name":"srvnode-3","hostname":"ssc-vm-2625.colo.seagate.com","cluster_id":"cluster_id","storage":{"enclosure_id":"enclosure_id"},"network":{"data":{"roaming_ip":"127.0.0.1","public_fqdn":"localhost"}}}},"storage_enclosure":{"enclosure_id":{"type":"other"}}} |
+| config | {"DEPLOYMENT":{"mode":"dev"},"cortx":{"software":{"csm":{"user":"csm","secret":"csm"},"openldap":{"sgiam":{"user":"sgiamadmin","secret":"ldapadmin"}}}},"server_node":{"TMPL_MACHINE_ID-1":{"type":"VM","name":"TMPL_SERVER_NAME-1","hostname":"TMPL_SERVER_HOSTNAME-1","cluster_id":"cluster_id","storage":{"enclosure_id":"enclosure_id"},"network":{"data":{"roaming_ip":"127.0.0.1","public_fqdn":"localhost"}}},"TMPL_MACHINE_ID-2":{"type":"VM","name":"TMPL_SERVER_NAME-2","hostname":"TMPL_SERVER_HOSTNAME-2","cluster_id":"cluster_id","storage":{"enclosure_id":"enclosure_id"},"network":{"data":{"roaming_ip":"127.0.0.1","public_fqdn":"localhost"}}},"TMPL_MACHINE_ID-3":{"type":"VM","name":"TMPL_SERVER_NAME-3","hostname":"TMPL_SERVER_HOSTNAME-3","cluster_id":"cluster_id","storage":{"enclosure_id":"enclosure_id"},"network":{"data":{"roaming_ip":"127.0.0.1","public_fqdn":"localhost"}}}},"storage_enclosure":{"enclosure_id":{"type":"other"}},"cluster":{"cluster_id":{"network":{"management":{"virtual_host":"127.0.0.1"}}}}} | {"DEPLOYMENT":{"mode":"dev"},"cortx":{"software":{"csm":{"user":"csm","secret":"csm"},"openldap":{"sgiam":{"user":"sgiamadmin","secret":"ldapadmin"}}}},"server_node":{"bdf68ed0efc148ce8d20c580aef3cc64":{"type":"VM","name":"srvnode-1","hostname":"ssc-vm-2625.colo.seagate.com","cluster_id":"cluster_id","storage":{"enclosure_id":"enclosure_id"},"network":{"data":{"roaming_ip":"127.0.0.1","public_fqdn":"localhost"}}},"c148ce8d580ad0efef3cc6bdf68e420c":{"type":"VM","name":"srvnode-2","hostname":"ssc-vm-2625.colo.seagate.com","cluster_id":"cluster_id","storage":{"enclosure_id":"enclosure_id"},"network":{"data":{"roaming_ip":"127.0.0.1","public_fqdn":"localhost"}}},"80aef3cc6420cbdf68ed0efc148ce8d5":{"type":"VM","name":"srvnode-3","hostname":"ssc-vm-2625.colo.seagate.com","cluster_id":"cluster_id","storage":{"enclosure_id":"enclosure_id"},"network":{"data":{"roaming_ip":"127.0.0.1","public_fqdn":"localhost"}}}},"storage_enclosure":{"enclosure_id":{"type":"other"}},"cluster":{"cluster_id":{"network":{"management":{"virtual_host":"127.0.0.1"}}}}} |
+| init | {"DEPLOYMENT":{"mode":"dev"},"cortx":{"software":{"csm":{"user":"csm","secret":"csm"},"openldap":{"sgiam":{"user":"sgiamadmin","secret":"ldapadmin"}}}},"server_node":{"TMPL_MACHINE_ID-1":{"type":"VM","name":"TMPL_SERVER_NAME-1","hostname":"TMPL_SERVER_HOSTNAME-1","cluster_id":"cluster_id","storage":{"enclosure_id":"enclosure_id"},"network":{"data":{"roaming_ip":"127.0.0.1","public_fqdn":"localhost"}}},"TMPL_MACHINE_ID-2":{"type":"VM","name":"TMPL_SERVER_NAME-2","hostname":"TMPL_SERVER_HOSTNAME-2","cluster_id":"cluster_id","storage":{"enclosure_id":"enclosure_id"},"network":{"data":{"roaming_ip":"127.0.0.1","public_fqdn":"localhost"}}},"TMPL_MACHINE_ID-3":{"type":"VM","name":"TMPL_SERVER_NAME-3","hostname":"TMPL_SERVER_HOSTNAME-3","cluster_id":"cluster_id","storage":{"enclosure_id":"enclosure_id"},"network":{"data":{"roaming_ip":"127.0.0.1","public_fqdn":"localhost"}}}},"storage_enclosure":{"enclosure_id":{"type":"other"}},"cluster":{"cluster_id":{"network":{"management":{"virtual_host":"127.0.0.1"}}}}} | {"DEPLOYMENT":{"mode":"dev"},"cortx":{"software":{"csm":{"user":"csm","secret":"csm"},"openldap":{"sgiam":{"user":"sgiamadmin","secret":"ldapadmin"}}}},"server_node":{"bdf68ed0efc148ce8d20c580aef3cc64":{"type":"VM","name":"srvnode-1","hostname":"ssc-vm-2625.colo.seagate.com","cluster_id":"cluster_id","storage":{"enclosure_id":"enclosure_id"},"network":{"data":{"roaming_ip":"127.0.0.1","public_fqdn":"localhost"}}},"c148ce8d580ad0efef3cc6bdf68e420c":{"type":"VM","name":"srvnode-2","hostname":"ssc-vm-2625.colo.seagate.com","cluster_id":"cluster_id","storage":{"enclosure_id":"enclosure_id"},"network":{"data":{"roaming_ip":"127.0.0.1","public_fqdn":"localhost"}}},"80aef3cc6420cbdf68ed0efc148ce8d5":{"type":"VM","name":"srvnode-3","hostname":"ssc-vm-2625.colo.seagate.com","cluster_id":"cluster_id","storage":{"enclosure_id":"enclosure_id"},"network":{"data":{"roaming_ip":"127.0.0.1","public_fqdn":"localhost"}}}},"storage_enclosure":{"enclosure_id":{"type":"other"}},"cluster":{"cluster_id":{"network":{"management":{"virtual_host":"127.0.0.1"}}}}} |
 # Cortx-manager mini Provisioning.
 
 1. Post Install
@@ -179,7 +128,16 @@ $ sudo csm_setup post_install --config json:/<your_json_file_path>
 ```
 e.g
 ```text
-[root@VM ~]# csm_setup post_install  --config json:///opt/seagate/cortx/csm/templates/csm_setup_conf_template.json
+[root@VM ~]# csm_setup post_install --config json:///opt/seagate/cortx/csm/conf/csm.post_install.tmpl.1-node
+:PASS
+```
+2. Prepare
+```text
+$ sudo csm_setup prepare--config json:/<your_json_file_path>
+```
+e.g
+```text
+[root@VM ~]# csm_setup prepare --config json:///opt/seagate/cortx/csm/conf/csm.prepare.tmpl.1-node
 :PASS
 ```
 2. Config
@@ -188,7 +146,7 @@ $ sudo csm_setup config --config json:/<your_json_file_path>
 ```
 e.g
 ```text
-[root@VM ~]# csm_setup config --config json:///opt/seagate/cortx/csm/templates/csm_setup_conf_template.json
+[root@VM ~]# csm_setup config --config json:///opt/seagate/cortx/csm/conf/csm.config.tmpl.1-node
 :PASS
 ```
 3. Init
@@ -197,9 +155,10 @@ $ sudo csm_setup init --config json:/<your_json_file_path>
 ```
 e.g
 ```text
-[root@VM ~]# csm_setup init --config json:///opt/seagate/cortx/csm/templates/csm_setup_conf_template.json
+[root@VM ~]# csm_setup init --config json:///opt/seagate/cortx/csm/conf/csm.init.tmpl.1-node
 :PASS
 ```
+
 
 # Start CORTX manager
 
