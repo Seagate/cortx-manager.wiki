@@ -48,6 +48,7 @@ Following is template feilds to be replaced with actual values across all the co
 | TMPL_MACHINE_ID | bdf68ed0efc148ce8d580aef3cc6420c | Machine-id of server-node <br /> Obtained by command `cat /etc/machine-id`|
 | TMPL_SERVER_NAME | srvnode-1 | Server name of node |
 | TMPL_SERVER_HOSTNAME | ssc-vm-2623.colo.seagate.com | Hostname of node |
+| TMPL_CLUSTER_ID | c180aef3cc6420ce68eded0efc1480aef3cc64200e8 | CLuster Id |
 
 <br />
 Following table shows the template structure with sample template
