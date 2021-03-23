@@ -62,41 +62,59 @@ Following table shows the template structure with sample template
 
 
 # Cortx-manager mini Provisioning.
+Execute py-utils mini provisioing commands along with cortx-manager mini provisioning commands.
 
 1. Post Install
 ```text
-$ sudo csm_setup post_install --config json:/<your_json_file_path>
+$ utils_setup post_install  --config json:/<your_json_file_path>
+$ csm_setup post_install --config json:/<your_json_file_path>
 ```
 e.g
 ```text
-[root@VM ~]# csm_setup post_install --config json:///opt/seagate/cortx/csm/conf/csm.post_install.tmpl.1-node
+$ utils_setup post_install --config json:///tmp/cortx-config/utils.post_install.tmpl.1-node
+:PASS
+
+$ csm_setup post_install --config json:///opt/seagate/cortx/csm/conf/csm.post_install.tmpl.1-node
 :PASS
 ```
 2. Prepare
 ```text
-$ sudo csm_setup prepare--config json:/<your_json_file_path>
+$ utils_setup prepare  --config json:/<your_json_file_path>
+$ csm_setup prepare --config json:/<your_json_file_path>
 ```
 e.g
 ```text
-[root@VM ~]# csm_setup prepare --config json:///opt/seagate/cortx/csm/conf/csm.prepare.tmpl.1-node
+$ utils_setup prepare --config json:///tmp/cortx-config/utils.prepare.tmpl.1-node
+:PASS
+
+$ csm_setup prepare --config json:///opt/seagate/cortx/csm/conf/csm.prepare.tmpl.1-node
 :PASS
 ```
-2. Config
+3. Config
 ```text
-$ sudo csm_setup config --config json:/<your_json_file_path>
+$ utils_setup config --config json:/<your_json_file_path>
+$ csm_setup config --config json:/<your_json_file_path>
 ```
 e.g
 ```text
-[root@VM ~]# csm_setup config --config json:///opt/seagate/cortx/csm/conf/csm.config.tmpl.1-node
+$ utils_setup config --config json:///tmp/cortx-config/utils.init.tmpl.1-node
+:PASS
+
+$ csm_setup config --config json:///opt/seagate/cortx/csm/conf/csm.init.tmpl.1-node
 :PASS
 ```
-3. Init
+
+4. Init
 ```text
-$ sudo csm_setup init --config json:/<your_json_file_path>
+$ utils_setup init --config json:/<your_json_file_path>
+$ csm_setup init --config json:/<your_json_file_path>
 ```
 e.g
 ```text
-[root@VM ~]# csm_setup init --config json:///opt/seagate/cortx/csm/conf/csm.init.tmpl.1-node
+$ utils_setup init --config json:///tmp/cortx-config/utils.init.tmpl.1-node
+:PASS
+
+$ csm_setup init --config json:///opt/seagate/cortx/csm/conf/csm.init.tmpl.1-node
 :PASS
 ```
 
