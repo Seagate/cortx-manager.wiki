@@ -1,28 +1,14 @@
 # Baseline to be made available:
 1. CentOS 7.8 VM
-2. Consul Version 1.7.8
-3. Elasticsearch Version 6.8.8 Open Source
 
 # Pre-Requisites Installation:
-1. Installing Elasticsearch: 
-
-Please refer the following [installation guide](https://www.elastic.co/guide/en/elasticsearch/reference/6.8/rpm.html).
-
-2. Installing Consul:
+1. Install pre-requisite:
 ```text
-yum-config-manager --add-repo https://rpm.releases.hashicorp.com/RHEL/hashicorp.repo
+curl -s http://cortx-storage.colo.seagate.com/releases/cortx/third-party-deps/rpm/install-cortx-prereq.sh | bash
 ```
-Install using yum command.
-```text
-yum -y install consul-1.7.8 --nogpgcheck
-```
-3. Install `cortx-py-utils`, `python36-cortx-prvsnr` using yum command. Example:
-```
-yum install -y http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/centos-7.8.2003/custom-build-836/cortx_iso/cortx-py-utils-2.0.0-184_6e0ae69.noarch.rpm
-```
-```
-yum install -y http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/centos-7.8.2003/custom-build-836/cortx_iso/python36-cortx-prvsnr-2.0.43-836_git3b11fbac.x86_64.rpm
-```
+2. Follow and execute steps mention in cortx-py-utils wiki page
+[Cortx-py-utils mini provisioning ](https://github.com/Seagate/cortx-utils/wiki/cortx-py-utils-multi-node-provisioning:-Manual)
+
 # Install Cortx-Manager:
 1. Install Cortx-manager and Cortx-cli RPM using the Following Command:
 ```text
@@ -48,7 +34,7 @@ Following is template feilds to be replaced with actual values across all the co
 | TMPL_MACHINE_ID | bdf68ed0efc148ce8d580aef3cc6420c | Machine-id of server-node <br /> Obtained by command `cat /etc/machine-id`|
 | TMPL_SERVER_NAME | srvnode-1 | Server name of node |
 | TMPL_SERVER_HOSTNAME | ssc-vm-2623.colo.seagate.com | Hostname of node |
-| TMPL_CLUSTER_ID | c180aef3cc6420ce68eded0efc1480aef3cc64200e8 | CLuster Id |
+| TMPL_CLUSTER_ID | bae4b468-565d-49df-9495-a43a5d89babc | UUID of cluster |
 
 <br />
 Following table shows the template structure with sample template
