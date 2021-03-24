@@ -53,12 +53,12 @@ Execute cortx-py-utils mini provisioning commands along with cortx-manager mini 
 
 1. Post Install
 ```text
-$ utils_setup post_install  --config json:/<your_json_file_path>
+$ /opt/seagate/cortx/utils/bin/utils_setup post_install  --config json:/<your_json_file_path>
 $ csm_setup post_install --config json:/<your_json_file_path>
 ```
 e.g
 ```text
-$ utils_setup post_install --config json:///tmp/cortx-config/utils.post_install.tmpl.3-node
+$ /opt/seagate/cortx/utils/bin/utils_setup post_install --config json:///tmp/cortx-config/utils.post_install.tmpl.3-node
 :PASS
 
 $ csm_setup post_install --config json:///opt/seagate/cortx/csm/conf/csm.post_install.tmpl.3-node
@@ -75,12 +75,12 @@ $ csm_setup prepare --config json:///opt/seagate/cortx/csm/conf/csm.prepare.tmpl
 ```
 3. Config
 ```text
-$ utils_setup config --config json:/<your_json_file_path>
+$ /opt/seagate/cortx/utils/bin/utils_setup config --config json:/<your_json_file_path>
 $ csm_setup config --config json:/<your_json_file_path>
 ```
 e.g
 ```text
-$ utils_setup config --config json:///tmp/cortx-config/utils.init.tmpl.3-node
+$ /opt/seagate/cortx/utils/bin/utils_setup config --config json:///tmp/cortx-config/utils.init.tmpl.3-node
 :PASS
 
 $ csm_setup config --config json:///opt/seagate/cortx/csm/conf/csm.init.tmpl.3-node
