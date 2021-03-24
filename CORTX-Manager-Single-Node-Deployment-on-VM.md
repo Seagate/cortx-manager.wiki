@@ -51,8 +51,32 @@ yum install -y http://cortx-storage.colo.seagate.com/releases/cortx/github/integ
 yum install -y http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/centos-7.8.2003/custom-build-896/cortx_iso/python36-cortx-prvsnr-2.0.44-896_git2adc5c76.x86_64.rpm
 ```
 
-5. Follow and execute steps mention in cortx-py-utils wiki page
-[Cortx-py-utils mini provisioning ](https://github.com/Seagate/cortx-utils/wiki/cortx-py-utils-multi-node-provisioning:-Manual)
+5. Execute following commands to generate config template for utils_seup command:
+```
+$ conf  json:///tmp/utils_setup.conf.tmpl set -d ":" "cortx>software>common>message_bus_type:kafka"
+$ conf  json:///tmp/utils_setup.conf.tmpl set -d ":" "cortx>software>kafka>servers[0]:<server-FQDN>:<port>"
+```
+Replace `<server-FQDN>:<port>` with actual hostname and port. Your template should look like:
+```Json
+{
+  "cortx": {
+    "software": {
+      "common": {
+        "message_bus_type": "kafka"
+      },
+      "kafka": {
+        "servers": [
+          "ssc-vm-2345.colo.seagate.com:9200"
+        ]
+      }
+    }
+  }
+}
+```
+```
+$ mkdir /etc/cortx
+``` 
+For more details please follow [Cortx-py-utils mini provisioning ](https://github.com/Seagate/cortx-utils/wiki/cortx-py-utils-multi-node-provisioning:-Manual)
 
 # Install Cortx-Management-Portal:
 
@@ -97,6 +121,7 @@ Following table shows the template structure with sample template
 
 
 # Cortx-manager mini Provisioning.
+
 Execute py-utils mini provisioing commands along with cortx-manager mini provisioning commands.
 
 1. Post Install
