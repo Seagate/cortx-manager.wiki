@@ -2,18 +2,67 @@
 1. CentOS 7.8 VM
 
 # Pre-Requisites Installation:
+
 1. Install pre-requisite:
 ```text
 curl -s http://cortx-storage.colo.seagate.com/releases/cortx/third-party-deps/rpm/install-cortx-prereq.sh | bash
 ```
-2. Follow and execute steps mention in cortx-py-utils wiki page
+
+2. Enable and start `elasticsearch.service`
+```
+systemctl enable elasticsearch.service
+systemctl start elasticsearch.service
+```
+3. Setup Consul service
+
+Edit `/usr/lib/systemd/system/consul.service` file and add ` -bind=127.0.0.1 -server -bootstrap-expect=1 ` flags.
+consul.service will look like:
+```
+[Unit]
+Description="HashiCorp Consul - A service mesh solution"
+Documentation=https://www.consul.io/
+Requires=network-online.target
+After=network-online.target
+ConditionFileNotEmpty=/etc/consul.d/consul.hcl
+
+[Service]
+User=consul
+Group=consul
+ExecStart=/usr/bin/consul agent -config-dir=/etc/consul.d/ -bind=127.0.0.1 -server -bootstrap-expect=1
+ExecReload=/usr/bin/consul reload
+ExecStop=/usr/bin/consul leave
+KillMode=process
+Restart=on-failure
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+```
+Reload daemon, and restart consul service
+```
+systemctl daemon-reload
+systemctl restart consul.service
+```
+4. Install `cortx-py-utils`, `python36-cortx-prvsnr` using yum command. Example:
+```
+yum install -y http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/centos-7.8.2003/custom-build-896/cortx_iso/cortx-py-utils-2.0.0-195_417dc01.noarch.rpm
+```
+```
+yum install -y http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/centos-7.8.2003/custom-build-896/cortx_iso/python36-cortx-prvsnr-2.0.44-896_git2adc5c76.x86_64.rpm
+```
+
+5. Follow and execute steps mention in cortx-py-utils wiki page
 [Cortx-py-utils mini provisioning ](https://github.com/Seagate/cortx-utils/wiki/cortx-py-utils-multi-node-provisioning:-Manual)
+
+# Install Cortx-Management-Portal:
+
+Please refer installation steps mentioned in cortx-mamangment-portal wiki page: [CORTX Manager Portal Standalone Deployment on VM : Manual](https://github.com/Seagate/cortx-management-portal/wiki/CORTX-Manager-Portal-Standalone-Deployment-on-VM-:-Manual)
 
 # Install Cortx-Manager:
 1. Install Cortx-manager and Cortx-cli RPM using the Following Command:
 ```text
-$ sudo rpm -i http://cortx-storage.colo.seagate.com/releases/cortx/components/github/main/centos-7.8.2003/dev/csm-agent/72/cortx-cli-1.0.0-72_69e9d598.x86_64.rpm
-$ sudo rpm -i http://cortx-storage.colo.seagate.com/releases/cortx/components/github/main/centos-7.8.2003/dev/csm-agent/72/cortx-csm_agent-1.0.0-72_69e9d598.x86_64.rpm
+$ rpm -i http://cortx-storage.colo.seagate.com/releases/eos/components/dev/multibranch/cortx-manager/EOS-18534/cortx-cli-1.0.0-488_1943e116.x86_64.rpm
+$ rpm -i http://cortx-storage.colo.seagate.com/releases/eos/components/dev/multibranch/cortx-manager/EOS-18534/cortx-csm_agent-1.0.0-488_1943e116.x86_64.rpm
 ```
 2. Fetch Your Machine Id using Following Command:
 ```text
@@ -82,7 +131,7 @@ e.g
 $ /opt/seagate/cortx/utils/bin/utils_setup config --config json:///tmp/cortx-config/utils.init.tmpl.1-node
 :PASS
 
-$ csm_setup config --config json:///opt/seagate/cortx/csm/conf/csm.init.tmpl.1-node
+$ csm_setup config --config json:///opt/seagate/cortx/csm/conf/csm.config.tmpl.1-node
 :PASS
 ```
 
