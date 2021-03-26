@@ -31,11 +31,12 @@ systemctl start elasticsearch.service
 * Get Encrypt Key from any one node
   - It will produce key and copy this key as used in configuration.
 ```
-consul keygen
+$ consul keygen
+zfijcQOtQgpwyP74+cPK4LQ+vwyDTCnIfdZibrnulok=
 ```
 
 * Update configuration file
-    - Update `/etc/consul.d/consul.hcl` file on each node.
+    - Update `/etc/consul.d/consul.hcl` file on each node. Add 
 ```ini
 data_dir = "/opt/consul"
 
@@ -47,7 +48,7 @@ ui = true
 server = true
 bootstrap_expect=3
 # Copy encrypt key output from point 2 to below
-encrypt = "9ORLhr97vw="
+encrypt = "zfijcQOtQgpwyP74+cPK4LQ+vwyDTCnIfdZibrnulok="
 retry_join = ["<IP-1>", "<IP-2>", "<IP-3>"]
 ```
 
@@ -80,8 +81,8 @@ yum install -y http://cortx-storage.colo.seagate.com/releases/cortx/github/integ
 ```
 $ conf  json:///tmp/utils_setup.conf.tmpl set -d "=" "cortx>software>common>message_bus_type=kafka"
 $ conf  json:///tmp/utils_setup.conf.tmpl set -d "=" "cortx>software>kafka>servers[0]=<server-hostname-1>:<port>"
-$ conf  json:///tmp/utils_setup.conf.tmpl set -d "=" "cortx>software>kafka>servers[0]=<server-hostname-2>:<port>"
-$ conf  json:///tmp/utils_setup.conf.tmpl set -d "=" "cortx>software>kafka>servers[0]=<server-hostname-3>:<port>"
+$ conf  json:///tmp/utils_setup.conf.tmpl set -d "=" "cortx>software>kafka>servers[1]=<server-hostname-2>:<port>"
+$ conf  json:///tmp/utils_setup.conf.tmpl set -d "=" "cortx>software>kafka>servers[2]=<server-hostname-3>:<port>"
 ```
 Replace `<server-FQDN>:<port>` with actual hostname and port. Your template should look like:
 ```Json
