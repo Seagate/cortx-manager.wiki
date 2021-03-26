@@ -19,41 +19,28 @@ systemctl start elasticsearch.service
 ```
 3. Setup Consul service
 
-Edit `/usr/lib/systemd/system/consul.service` file and add ` -bind=127.0.0.1 -server -bootstrap-expect=1 ` flags.
-consul.service will look like:
+1. Update `consul.service` file
 ```
-[Unit]
-Description="HashiCorp Consul - A service mesh solution"
-Documentation=https://www.consul.io/
-Requires=network-online.target
-After=network-online.target
-ConditionFileNotEmpty=/etc/consul.d/consul.hcl
-
-[Service]
-User=consul
-Group=consul
-ExecStart=/usr/bin/consul agent -config-dir=/etc/consul.d/ -bind=127.0.0.1 -server -bootstrap-expect=1
-ExecReload=/usr/bin/consul reload
-ExecStop=/usr/bin/consul leave
-KillMode=process
-Restart=on-failure
-LimitNOFILE=65536
-
-[Install]
-WantedBy=multi-user.target
+$ vim /usr/lib/systemd/system/consul.service
+ExecStart=/usr/bin/consul agent -dev
 ```
-Reload daemon, and restart consul service
+
+2. Reload Systemd and Start service
 ```
 systemctl daemon-reload
-systemctl restart consul.service
+systemctl status consul
+systemctl enable consul
+systemctl restart consul
 ```
+
 4. Install `cortx-py-utils`, `python36-cortx-prvsnr` using yum command. Example:
 ```
-yum install -y http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/centos-7.8.2003/custom-build-896/cortx_iso/cortx-py-utils-2.0.0-195_417dc01.noarch.rpm
+yum install -y http://cortx-storage.colo.seagate.com/releases/cortx/github/main/centos-7.8.2003/last_successful_prod/cortx_iso/cortx-py-utils-2.0.0-196_b3a53fc.noarch.rpm  ---> RPM name may change
 ```
 ```
-yum install -y http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/centos-7.8.2003/custom-build-896/cortx_iso/python36-cortx-prvsnr-2.0.44-896_git2adc5c76.x86_64.rpm
+yum install -y http://cortx-storage.colo.seagate.com/releases/cortx/github/main/centos-7.8.2003/last_successful_prod/cortx_iso/python36-cortx-prvsnr-2.0.44-98_git2adc5c76.x86_64.rpm ---> RPM name may change
 ```
+
 
 5. Execute following commands to generate config template for utils_setup command:
 ```
