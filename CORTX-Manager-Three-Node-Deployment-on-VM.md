@@ -21,34 +21,53 @@ systemctl start elasticsearch.service
 ```
 3. Setup Consul service
 
-Edit `/usr/lib/systemd/system/consul.service` file and add ` -bind=127.0.0.1 -server -bootstrap-expect=1 ` flags.
-consul.service will look like:
+* Get IP of each of 3nodes
 ```
-[Unit]
-Description="HashiCorp Consul - A service mesh solution"
-Documentation=https://www.consul.io/
-Requires=network-online.target
-After=network-online.target
-ConditionFileNotEmpty=/etc/consul.d/consul.hcl
+<IP-1>
+<IP-2>
+<IP-3>
+```
 
-[Service]
-User=consul
-Group=consul
-ExecStart=/usr/bin/consul agent -config-dir=/etc/consul.d/ -bind=127.0.0.1 -server -bootstrap-expect=1
-ExecReload=/usr/bin/consul reload
-ExecStop=/usr/bin/consul leave
-KillMode=process
-Restart=on-failure
-LimitNOFILE=65536
+* Get Encrypt Key from any one node
+  - It will produce key and copy this key as used in configuration.
+```
+consul keygen
+```
 
-[Install]
-WantedBy=multi-user.target
+* Update configuration file
+    - Update `/etc/consul.d/consul.hcl` file on each node.
+```ini
+data_dir = "/opt/consul"
+
+client_addr = "0.0.0.0"
+bind_addr = "{{ GetInterfaceIP \"eth2\" }}"
+
+ui = true
+
+server = true
+bootstrap_expect=3
+# Copy encrypt key output from point 2 to below
+encrypt = "9ORLhr97vw="
+retry_join = ["<IP-1>", "<IP-2>", "<IP-3>"]
 ```
-Reload daemon, and restart consul service
+
+* Start consul service on all node
 ```
-systemctl daemon-reload
-systemctl restart consul.service
+systemctl status consul
+systemctl enable consul
+systemctl restart consul
 ```
+
+* Check consul service
+```
+consul members
+
+Node      Address    Status   Type   Build  Protocol      DC   Segment
+node-1  <IP-1>:8301  alive   server  1.7.8      2         dc1   <all>
+node-2  <IP-2>:8301  alive   server  1.7.8      2         dc1   <all>
+node-3  <IP-3>:8301  alive   server  1.9.4      2         dc1   <all>
+```
+
 4. Install `cortx-py-utils`, `python36-cortx-prvsnr` using yum command. Example:
 ```
 yum install -y http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/centos-7.8.2003/custom-build-896/cortx_iso/cortx-py-utils-2.0.0-195_417dc01.noarch.rpm
