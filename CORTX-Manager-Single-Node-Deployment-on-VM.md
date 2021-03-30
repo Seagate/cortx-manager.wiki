@@ -9,7 +9,11 @@ curl -s http://cortx-storage.colo.seagate.com/releases/cortx/third-party-deps/rp
 ```
 2. Setup Elasticsearch service
 
+Please refer [Single Node Elasticsearch service setup](https://github.com/Seagate/cortx-manager/wiki/Setup-Elasticsearch-service-and-Consul-Service-for-1-node-and-3-node#1-node-setup-and-3-node-setup-execute-each-of-the-3-nodes)
+
 3. Setup Consul service
+
+Please refer [Single node Consul service setup](https://github.com/Seagate/cortx-manager/wiki/Setup-Elasticsearch-service-and-Consul-Service-for-1-node-and-3-node#1-node-setup)
 
 4. Install `cortx-py-utils` using yum command. Example:
 ```
