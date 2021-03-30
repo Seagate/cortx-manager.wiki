@@ -1,81 +1,39 @@
 # Baseline to be made available:
 1. CentOS 7.8 VM
 
-# Install Cortx-Management-Portal:
-
-Please refer installation steps mentioned in cortx-mamangment-portal wiki page: [CORTX Manager Portal Standalone Deployment on VM : Manual](https://github.com/Seagate/cortx-management-portal/wiki/CORTX-Manager-Portal-Standalone-Deployment-on-VM-:-Manual)
-
 # Pre-Requisites Installation:
 
 1. Install pre-requisite:
 ```text
 curl -s http://cortx-storage.colo.seagate.com/releases/cortx/third-party-deps/rpm/install-cortx-prereq.sh | bash
 ```
+2. Setup Elasticsearch service
 
-2. Enable and start `elasticsearch.service`
-```
-systemctl enable elasticsearch.service
-systemctl start elasticsearch.service
-```
 3. Setup Consul service
 
-1. Update `consul.service` file
-```
-$ vim /usr/lib/systemd/system/consul.service
-ExecStart=/usr/bin/consul agent -dev
-```
-
-2. Reload Systemd and Start service
-```
-systemctl daemon-reload
-systemctl status consul
-systemctl enable consul
-systemctl restart consul
-```
-
-4. Install `cortx-py-utils`, `python36-cortx-prvsnr` using yum command. Example:
+4. Install `cortx-py-utils` using yum command. Example:
 ```
 yum install -y http://cortx-storage.colo.seagate.com/releases/cortx/github/main/centos-7.8.2003/last_successful_prod/cortx_iso/cortx-py-utils-2.0.0-196_b3a53fc.noarch.rpm  ---> RPM name may change
 ```
-```
-yum install -y http://cortx-storage.colo.seagate.com/releases/cortx/github/main/centos-7.8.2003/last_successful_prod/cortx_iso/python36-cortx-prvsnr-2.0.44-98_git2adc5c76.x86_64.rpm ---> RPM name may change
-```
 
+5. Execute Cortx-py-utils mini provisioning steps
+Please follow [Cortx-py-utils mini provisioning ](https://github.com/Seagate/cortx-utils/wiki/cortx-py-utils-multi-node-provisioning:-Manual)
 
-5. Execute following commands to generate config template for utils_setup command:
-```
-$ conf  json:///tmp/utils.init.tmpl.1-node set -d ":" "cortx>software>common>message_bus_type:kafka"
-$ conf  json:///tmp/utils.init.tmpl.1-node set -d ":" "cortx>software>kafka>servers[0]:<server-FQDN>:<port>"
-```
-Replace `<server-FQDN>:<port>` with actual hostname and port. Your template should look like:
-```Json
-{
-  "cortx": {
-    "software": {
-      "common": {
-        "message_bus_type": "kafka"
-      },
-      "kafka": {
-        "servers": [
-          "ssc-vm-2345.colo.seagate.com:9200"
-        ]
-      }
-    }
-  }
-}
-```
-```
-$ mkdir /etc/cortx
-``` 
-For more details please follow [Cortx-py-utils mini provisioning ](https://github.com/Seagate/cortx-utils/wiki/cortx-py-utils-multi-node-provisioning:-Manual)
+# Install Cortx-Management-Portal:
+
+Please refer installation steps mentioned in cortx-mamangment-portal wiki page: [CORTX Manager Portal Standalone Deployment on VM : Manual](https://github.com/Seagate/cortx-management-portal/wiki/CORTX-Manager-Portal-Standalone-Deployment-on-VM-:-Manual)
 
 # Install Cortx-Manager:
 1. Install Cortx-manager and Cortx-cli RPM using the Following Command:
 ```text
-$ rpm -i http://cortx-storage.colo.seagate.com/releases/eos/components/dev/multibranch/cortx-manager/EOS-18534/cortx-cli-1.0.0-488_1943e116.x86_64.rpm
-$ rpm -i http://cortx-storage.colo.seagate.com/releases/eos/components/dev/multibranch/cortx-manager/EOS-18534/cortx-csm_agent-1.0.0-488_1943e116.x86_64.rpm
+$ rpm -i http://cortx-storage.colo.seagate.com/releases/eos/components/dev/multibranch/cortx-manager/main/cortx-cli-1.0.0-488_1943e116.x86_64.rpm --> RPM name may change.
+$ rpm -i http://cortx-storage.colo.seagate.com/releases/eos/components/dev/multibranch/cortx-manager/main/cortx-csm_agent-1.0.0-488_1943e116.x86_64.rpm --> RPM name may change.
 ```
-2. Fetch Your Machine Id and Hostname using Following Command:
+2. Install `python36-cortx-prvsnr` using yum command. Example:
+```
+yum install -y http://cortx-storage.colo.seagate.com/releases/cortx/github/main/centos-7.8.2003/last_successful_prod/cortx_iso/python36-cortx-prvsnr-2.0.44-98_git2adc5c76.x86_64.rpm ---> RPM name may change
+```
+3. Fetch Your Machine Id and Hostname using Following Command:
 ```text
 $ cat /etc/machine-id
 6b819f883aeeda321a3f66615bcca5c0
@@ -84,15 +42,15 @@ $ cat /etc/machine-id
 $ hostname
 ssc-vm-2345.colo.seagate.com
 ```
-3. Update configuration templates for each phase as given below:
+4. Update configuration templates for each phase as given below:
 
-a. `post_install`
+    a. `post_install`
    * Template file path: `/opt/seagate/cortx/csm/conf/csm.post_install.tmpl.1-node`
    * Replace template feilds with their corresponding values:
      * Replace `TMPL_MACHINE_ID` with machine-id of node. Obtain by executing `$ cat /etc/machine-id` on node.
    * Sample template for reference: [csm.post_install.tmpl.1-node.sample](https://raw.githubusercontent.com/Seagate/cortx-manager/EOS-18534/csm/conf/csm.post_install.tmpl.1-node.sample)
 
-b. `prepare`
+    b. `prepare`
    * Template file path: `/opt/seagate/cortx/csm/conf/csm.prepare.tmpl.1-node`
    * Replace template feilds with their corresponding values:
      * Replace `TMPL_MACHINE_ID` with machine-id of node. Obtain by executing `$ cat /etc/machine-id` on node.
@@ -103,7 +61,7 @@ b. `prepare`
      * Replace `TMPL_SGIAM_SECRET_KEY` with S3 ldap secrete key in encrypted form^^. Click [here](https://github.com/Seagate/cortx-manager/wiki/CORTX-Manager-Single-Node-Deployment-on-VM#for-developement-setup)for development setup
    * Sample template for reference: [csm.prepare.tmpl.1-node.sample](https://raw.githubusercontent.com/Seagate/cortx-manager/EOS-18534/csm/conf/csm.prepare.tmpl.1-node.sample)
 
-c. `config`
+    c. `config`
    * Template file path: `/opt/seagate/cortx/csm/conf/csm.config.tmpl.1-node`
    * Replace template feilds with their corresponding values:
      * Replace `TMPL_MACHINE_ID` with machine-id of node. Obtain by executing `$ cat /etc/machine-id` on node.
@@ -114,7 +72,7 @@ c. `config`
      * Replace `TMPL_SGIAM_SECRET_KEY` with S3 ldap secrete key in encrypted form^^. Click [here](https://github.com/Seagate/cortx-manager/wiki/CORTX-Manager-Single-Node-Deployment-on-VM#for-developement-setup) for development setup
    * Sample template for reference: [csm.config.tmpl.1-node.sample](https://raw.githubusercontent.com/Seagate/cortx-manager/EOS-18534/csm/conf/csm.config.tmpl.1-node.sample)
 
-d. `init`
+    d. `init`
    * Template file path: `/opt/seagate/cortx/csm/conf/csm.config.tmpl.1-node`
    * Replace template feilds with their corresponding values:
      * Replace `TMPL_MACHINE_ID` with machine-id of node. Obtain by executing `$ cat /etc/machine-id` on node.
@@ -125,45 +83,12 @@ d. `init`
      * Replace `TMPL_SGIAM_SECRET_KEY` with S3 ldap secrete key in encrypted form^^. Click [here](https://github.com/Seagate/cortx-manager/wiki/CORTX-Manager-Single-Node-Deployment-on-VM#for-developement-setup)  for development setup
    * Sample template for reference: [csm.init.tmpl.1-node.sample](https://raw.githubusercontent.com/Seagate/cortx-manager/EOS-18534/csm/conf/csm.init.tmpl.1-node.sample)
 
-# For Developement Setup:
-* Add following json snippet to csm configuratin template.
-```Json
-"DEPLOYMENT": {
-    "mode": "dev"
-  },
-```
-* Replace `TMPL_CSM_SECRET_KEY` with same as that of `TMPL_CSM_USER_KEY`.
-* Replace `TMPL_SGIAM_SECRET_KEY` with same as that of `TMPL_SGIAM_USER_KEY`.
-* Your sample template will look like:
-```Json
-"DEPLOYMENT": {
-    "mode": "dev"
-  },
-  "cortx": {
-    "software": {
-      "csm": {
-        "user": "csm",
-        "secret": "csm"
-      },
-      "openldap": {
-        "sgiam": {
-          "user": "sgiamadmin",
-          "secret": "ldapadmin"
-        }
-      }
-    }
-  },
-```
-
 # Cortx-manager mini Provisioning.
 
-Execute py-utils mini provisioing commands along with cortx-manager mini provisioning commands.
+Execute cortx-manager mini provisioning commands.
 
 1. Post Install
 ```text
-$ /opt/seagate/cortx/utils/bin/utils_setup post_install --config json:///tmp/utils.post_install.tmpl.1-node
-:PASS
-
 $ /opt/seagate/cortx/csm/bin/csm_setup post_install --config json:///opt/seagate/cortx/csm/conf/csm.post_install.tmpl.1-node
 :PASS
 ```
@@ -174,20 +99,16 @@ $ /opt/seagate/cortx/csm/bin/csm_setup prepare --config json:///opt/seagate/cort
 ```
 3. Config
 ```text
-$ /opt/seagate/cortx/utils/bin/utils_setup config --config json:///tmp/utils.init.tmpl.1-node
-:PASS
-
 $ csm_setup config --config json:///opt/seagate/cortx/csm/conf/csm.config.tmpl.1-node
 :PASS
 ```
-
 4. Init
 ```text
 $ /opt/seagate/cortx/csm/bin/csm_setup init --config json:///opt/seagate/cortx/csm/conf/csm.init.tmpl.1-node
 :PASS
 ```
 
-# Enable Start CORTX manager
+# Enable and Start CORTX manager
 
 1. Run Cortx-Manager using the Following Command:
 
