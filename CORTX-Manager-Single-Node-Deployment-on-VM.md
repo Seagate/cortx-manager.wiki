@@ -4,17 +4,15 @@
 
 2. Install Cortx-manager and required cortx components. Refer wiki [Install Required Cortx Software](https://github.com/Seagate/cortx-manager/wiki/Install-required-Cortx-components)
 
-3. Follow Pre-requisite for Cortx-py-utils mini provisioning steps. Refer wiki [Cortx-py-utils mini provisioning pre-requisites](https://github.com/Seagate/cortx-utils/wiki/%22cortx-py-utils%22-single-node-manual-provisioning#pre-requisites)
+3. Follow Pre-requisite and Generate cortx-py-utils configuration templates for Cortx-py-utils mini provisioning steps. Refer wiki [Cortx-py-utils mini provisioning pre-requisites](https://github.com/Seagate/cortx-utils/wiki/%22cortx-py-utils%22-single-node-manual-provisioning)
 
-4. Generate cortx-py-utils configuration templates. Refer wiki [here](https://github.com/Seagate/cortx-utils/wiki/%22cortx-py-utils%22-single-node-manual-provisioning#confstore-keys-accessed-by-cortx-py-utils-provisioning)
-
-5. Fetch Machine Id and Hostname of VM using Following Command:
+4. Fetch Machine Id and Hostname of VM using Following Command:
 
 > `$ cat /etc/machine-id`
 
 > `$ hostname`
 
-6. Update configuration templates for each phase as given below:
+5. Update configuration templates for each phase as given below:
 
     a. `post_install`
    * Template file path: `/opt/seagate/cortx/csm/conf/csm.post_install.tmpl.1-node`
