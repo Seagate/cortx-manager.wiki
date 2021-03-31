@@ -1,3 +1,9 @@
+# Install Third party software
+
+```text
+curl -s http://cortx-storage.colo.seagate.com/releases/cortx/third-party-deps/rpm/install-cortx-prereq.sh | bash
+```
+
 # Setup Elasticsearch service
 
 ## 1-Node Setup and 3-node Setup (Execute each of the 3-nodes)
