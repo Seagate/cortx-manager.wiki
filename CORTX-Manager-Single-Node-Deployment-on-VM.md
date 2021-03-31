@@ -103,7 +103,7 @@ $ /opt/seagate/cortx/csm/bin/csm_setup prepare --config json:///opt/seagate/cort
 ```
 3. Config
 ```text
-$ csm_setup config --config json:///opt/seagate/cortx/csm/conf/csm.config.tmpl.1-node
+$ /opt/seagate/cortx/csm/bin/csm_setup config --config json:///opt/seagate/cortx/csm/conf/csm.config.tmpl.1-node
 :PASS
 ```
 4. Init
