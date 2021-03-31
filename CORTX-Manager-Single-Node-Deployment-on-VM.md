@@ -61,8 +61,8 @@ ssc-vm-2345.colo.seagate.com
      * Replace `TMPL_SERVER_NAME` with server name of node Ex- `srvnode-1`
      * Replace `TMPL_SERVER_HOSTNAME` with server hostname of node. Obtain by executing `$ hostname` on node.
      * Replace `TMPL_CLUSTER_ID` with UUID of node. Ex: `bae4b468-565d-49df-9495-a43a5d89babc`
-     * Replace `TMPL_CSM_SECRET_KEY` with CSM secrete key in encrypted form.
-     * Replace `TMPL_SGIAM_SECRET_KEY` with S3 ldap secrete key in encrypted form.
+     * Replace `TMPL_CSM_SECRET_KEY` with CSM secrete key in encrypted form. Ex: `gAAAAABgZF7KOL5wqOwt_VpJ0B0tXHlsbfARqKldkiVtOeGpEjBq_Ws38qHHAo27zCPIKGSaXqSAgGXTzFJMZRTrXWWn6Pivsg==`
+     * Replace `TMPL_SGIAM_SECRET_KEY` with S3 ldap secrete key in encrypted form. Ex: `gAAAAABgZF7KOL5wqOwt_VpJ0B0tXHlsbfARqKldkiVtOeGpEjBq_Ws38qHHAo27zCPIKGSaXqSAgGXTzFJMZRTrXWWn6Pivsg==`
    * Sample template for reference: [csm.prepare.tmpl.1-node.sample](https://raw.githubusercontent.com/Seagate/cortx-manager/EOS-18534/csm/conf/csm.prepare.tmpl.1-node.sample)
 
     c. `config`
@@ -72,8 +72,8 @@ ssc-vm-2345.colo.seagate.com
      * Replace `TMPL_SERVER_NAME` with server name of node Ex- `srvnode-1`
      * Replace `TMPL_SERVER_HOSTNAME` with server hostname of node. Obtain by executing `$ hostname` on node.
      * Replace `TMPL_CLUSTER_ID` with UUID of node. Ex: `bae4b468-565d-49df-9495-a43a5d89babc`
-     * Replace `TMPL_CSM_SECRET_KEY` with CSM secrete key in encrypted form.
-     * Replace `TMPL_SGIAM_SECRET_KEY` with S3 ldap secrete key in encrypted form.
+     * Replace `TMPL_CSM_SECRET_KEY` with CSM secrete key in encrypted form. Ex: `gAAAAABgZF7KOL5wqOwt_VpJ0B0tXHlsbfARqKldkiVtOeGpEjBq_Ws38qHHAo27zCPIKGSaXqSAgGXTzFJMZRTrXWWn6Pivsg==`
+     * Replace `TMPL_SGIAM_SECRET_KEY` with S3 ldap secrete key in encrypted form. Ex: `gAAAAABgZF7KOL5wqOwt_VpJ0B0tXHlsbfARqKldkiVtOeGpEjBq_Ws38qHHAo27zCPIKGSaXqSAgGXTzFJMZRTrXWWn6Pivsg==`
    * Sample template for reference: [csm.config.tmpl.1-node.sample](https://raw.githubusercontent.com/Seagate/cortx-manager/EOS-18534/csm/conf/csm.config.tmpl.1-node.sample)
 
     d. `init`
@@ -83,8 +83,8 @@ ssc-vm-2345.colo.seagate.com
      * Replace `TMPL_SERVER_NAME` with server name of node Ex- `srvnode-1`
      * Replace `TMPL_SERVER_HOSTNAME` with server hostname of node. Obtain by executing `$ hostname` on node.
      * Replace `TMPL_CLUSTER_ID` with UUID of node. Ex: `bae4b468-565d-49df-9495-a43a5d89babc`
-     * Replace `TMPL_CSM_SECRET_KEY` with CSM secrete key in encrypted form.
-     * Replace `TMPL_SGIAM_SECRET_KEY` with S3 ldap secrete key in encrypted form.
+     * Replace `TMPL_CSM_SECRET_KEY` with CSM secrete key in encrypted form. Ex: `gAAAAABgZF7KOL5wqOwt_VpJ0B0tXHlsbfARqKldkiVtOeGpEjBq_Ws38qHHAo27zCPIKGSaXqSAgGXTzFJMZRTrXWWn6Pivsg==`
+     * Replace `TMPL_SGIAM_SECRET_KEY` with S3 ldap secrete key in encrypted form. Ex: `gAAAAABgZF7KOL5wqOwt_VpJ0B0tXHlsbfARqKldkiVtOeGpEjBq_Ws38qHHAo27zCPIKGSaXqSAgGXTzFJMZRTrXWWn6Pivsg==`
    * Sample template for reference: [csm.init.tmpl.1-node.sample](https://raw.githubusercontent.com/Seagate/cortx-manager/EOS-18534/csm/conf/csm.init.tmpl.1-node.sample)
 
 # Cortx-manager mini Provisioning.
