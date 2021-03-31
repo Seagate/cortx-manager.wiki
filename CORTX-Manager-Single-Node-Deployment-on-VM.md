@@ -1,98 +1,67 @@
-# Baseline to be made available:
-1. CentOS 7.8 VM
-
 # Pre-Requisites Installation:
 
-1. Install pre-requisite:
-```text
-curl -s http://cortx-storage.colo.seagate.com/releases/cortx/third-party-deps/rpm/install-cortx-prereq.sh | bash
-```
-2. Setup Elasticsearch service
+1. Setup and Install third party software : Refer wiki [Setup and Install third party software](https://github.com/Seagate/cortx-manager/wiki/Setup-Elasticsearch-service-and-Consul-Service-for-1-node-and-3-node#1-node-setup)
 
-Please refer [Single Node Elasticsearch service setup](https://github.com/Seagate/cortx-manager/wiki/Setup-Elasticsearch-service-and-Consul-Service-for-1-node-and-3-node#1-node-setup-and-3-node-setup-execute-each-of-the-3-nodes)
+2. Install Cortx-manager and required cortx components. Refer wiki [Install Required Cortx Software](https://github.com/Seagate/cortx-manager/wiki/Install-required-Cortx-components)
 
-3. Setup Consul service
+3. Follow Pre-requisite steps for Cortx-py-utils mini provisioning steps. Refer wiki [Cortx-py-utils mini provisioning pre-requisites](https://github.com/Seagate/cortx-utils/wiki/%22cortx-py-utils%22-single-node-manual-provisioning#pre-requisites)
 
-Please refer [Single node Consul service setup](https://github.com/Seagate/cortx-manager/wiki/Setup-Elasticsearch-service-and-Consul-Service-for-1-node-and-3-node#1-node-setup)
+4. Generate cortx-py-utils config json file (/tmp/cortx-config-new). Refer wiki [here](Cortx-py-utils-single-node-manual-provisioning)
 
-4. Install `cortx-py-utils` using yum command. Example:
-```
-yum install -y http://cortx-storage.colo.seagate.com/releases/cortx/github/main/centos-7.8.2003/last_successful_prod/cortx_iso/cortx-py-utils-2.0.0-196_b3a53fc.noarch.rpm  ---> RPM name may change
-```
+5. Fetch Machine Id and Hostname of VM using Following Command:
 
-5. Execute Cortx-py-utils mini provisioning steps
-Please follow [Cortx-py-utils mini provisioning ](https://github.com/Seagate/cortx-utils/wiki/cortx-py-utils-multi-node-provisioning:-Manual)
+> `$ cat /etc/machine-id`
 
-# Install Cortx-Management-Portal:
+> `$ hostname`
 
-Please refer installation steps mentioned in cortx-mamangment-portal wiki page: [CORTX Manager Portal Standalone Deployment on VM : Manual](https://github.com/Seagate/cortx-management-portal/wiki/CORTX-Manager-Portal-Standalone-Deployment-on-VM-:-Manual)
-
-# Install Cortx-Manager:
-1. Install Cortx-manager and Cortx-cli RPM using the Following Command:
-```text
-$ rpm -i http://cortx-storage.colo.seagate.com/releases/eos/components/dev/multibranch/cortx-manager/main/cortx-cli-1.0.0-488_1943e116.x86_64.rpm --> RPM name may change.
-$ rpm -i http://cortx-storage.colo.seagate.com/releases/eos/components/dev/multibranch/cortx-manager/main/cortx-csm_agent-1.0.0-488_1943e116.x86_64.rpm --> RPM name may change.
-```
-2. Install `python36-cortx-prvsnr` using yum command. Example:
-```
-yum install -y http://cortx-storage.colo.seagate.com/releases/cortx/github/main/centos-7.8.2003/last_successful_prod/cortx_iso/python36-cortx-prvsnr-2.0.44-98_git2adc5c76.x86_64.rpm ---> RPM name may change
-```
-3. Fetch Your Machine Id and Hostname using Following Command:
-```text
-$ cat /etc/machine-id
-6b819f883aeeda321a3f66615bcca5c0
-```
-```
-$ hostname
-ssc-vm-2345.colo.seagate.com
-```
-4. Update configuration templates for each phase as given below:
+6. Update configuration templates for each phase as given below:
 
     a. `post_install`
    * Template file path: `/opt/seagate/cortx/csm/conf/csm.post_install.tmpl.1-node`
    * Replace template feilds with their corresponding values:
-     * Replace `TMPL_MACHINE_ID` with machine-id of node. Obtain by executing `$ cat /etc/machine-id` on node.
+     * Replace `TMPL_MACHINE_ID` with machine-id of node. Refer Step 5.
    * Sample template for reference: [csm.post_install.tmpl.1-node.sample](https://raw.githubusercontent.com/Seagate/cortx-manager/EOS-18534/csm/conf/csm.post_install.tmpl.1-node.sample)
 
     b. `prepare`
    * Template file path: `/opt/seagate/cortx/csm/conf/csm.prepare.tmpl.1-node`
    * Replace template feilds with their corresponding values:
-     * Replace `TMPL_MACHINE_ID` with machine-id of node. Obtain by executing `$ cat /etc/machine-id` on node.
+     * Replace `TMPL_MACHINE_ID` with machine-id of node. Refer Step 5.
      * Replace `TMPL_SERVER_NAME` with server name of node Ex- `srvnode-1`
-     * Replace `TMPL_SERVER_HOSTNAME` with server hostname of node. Obtain by executing `$ hostname` on node.
-     * Replace `TMPL_CLUSTER_ID` with UUID of node. Ex: `bae4b468-565d-49df-9495-a43a5d89babc`
-     * Replace `TMPL_CSM_SECRET_KEY` with CSM secrete key in encrypted form. Ex: `gAAAAABgZF7KOL5wqOwt_VpJ0B0tXHlsbfARqKldkiVtOeGpEjBq_Ws38qHHAo27zCPIKGSaXqSAgGXTzFJMZRTrXWWn6Pivsg==`
-     * Replace `TMPL_SGIAM_SECRET_KEY` with S3 ldap secrete key in encrypted form. Ex: `gAAAAABgZF7KOL5wqOwt_VpJ0B0tXHlsbfARqKldkiVtOeGpEjBq_Ws38qHHAo27zCPIKGSaXqSAgGXTzFJMZRTrXWWn6Pivsg==`
+     * Replace `TMPL_SERVER_HOSTNAME` with server hostname of node. Refer Step 5.
+     * Replace `TMPL_CLUSTER_ID` with UUID of node. 
+     * Replace `TMPL_CSM_SECRET_KEY` with CSM secrete key in encrypted form.
+     * Replace `TMPL_SGIAM_SECRET_KEY` with S3 ldap secrete key in encrypted form.
    * Sample template for reference: [csm.prepare.tmpl.1-node.sample](https://raw.githubusercontent.com/Seagate/cortx-manager/EOS-18534/csm/conf/csm.prepare.tmpl.1-node.sample)
 
     c. `config`
    * Template file path: `/opt/seagate/cortx/csm/conf/csm.config.tmpl.1-node`
    * Replace template feilds with their corresponding values:
-     * Replace `TMPL_MACHINE_ID` with machine-id of node. Obtain by executing `$ cat /etc/machine-id` on node.
+     * Replace `TMPL_MACHINE_ID` with machine-id of node. Refer Step 5.
      * Replace `TMPL_SERVER_NAME` with server name of node Ex- `srvnode-1`
-     * Replace `TMPL_SERVER_HOSTNAME` with server hostname of node. Obtain by executing `$ hostname` on node.
+     * Replace `TMPL_SERVER_HOSTNAME` with server hostname of node. Refer Step 5.
      * Replace `TMPL_CLUSTER_ID` with UUID of node. Ex: `bae4b468-565d-49df-9495-a43a5d89babc`
-     * Replace `TMPL_CSM_SECRET_KEY` with CSM secrete key in encrypted form. Ex: `gAAAAABgZF7KOL5wqOwt_VpJ0B0tXHlsbfARqKldkiVtOeGpEjBq_Ws38qHHAo27zCPIKGSaXqSAgGXTzFJMZRTrXWWn6Pivsg==`
-     * Replace `TMPL_SGIAM_SECRET_KEY` with S3 ldap secrete key in encrypted form. Ex: `gAAAAABgZF7KOL5wqOwt_VpJ0B0tXHlsbfARqKldkiVtOeGpEjBq_Ws38qHHAo27zCPIKGSaXqSAgGXTzFJMZRTrXWWn6Pivsg==`
+     * Replace `TMPL_CSM_SECRET_KEY` with CSM secrete key in encrypted form.
+     * Replace `TMPL_SGIAM_SECRET_KEY` with S3 ldap secrete key in encrypted form.
    * Sample template for reference: [csm.config.tmpl.1-node.sample](https://raw.githubusercontent.com/Seagate/cortx-manager/EOS-18534/csm/conf/csm.config.tmpl.1-node.sample)
 
     d. `init`
    * Template file path: `/opt/seagate/cortx/csm/conf/csm.init.tmpl.1-node`
    * Replace template feilds with their corresponding values:
-     * Replace `TMPL_MACHINE_ID` with machine-id of node. Obtain by executing `$ cat /etc/machine-id` on node.
+     * Replace `TMPL_MACHINE_ID` with machine-id of node. Refer Step 5.
      * Replace `TMPL_SERVER_NAME` with server name of node Ex- `srvnode-1`
-     * Replace `TMPL_SERVER_HOSTNAME` with server hostname of node. Obtain by executing `$ hostname` on node.
+     * Replace `TMPL_SERVER_HOSTNAME` with server hostname of node. Refer Step 5.
      * Replace `TMPL_CLUSTER_ID` with UUID of node. Ex: `bae4b468-565d-49df-9495-a43a5d89babc`
-     * Replace `TMPL_CSM_SECRET_KEY` with CSM secrete key in encrypted form. Ex: `gAAAAABgZF7KOL5wqOwt_VpJ0B0tXHlsbfARqKldkiVtOeGpEjBq_Ws38qHHAo27zCPIKGSaXqSAgGXTzFJMZRTrXWWn6Pivsg==`
-     * Replace `TMPL_SGIAM_SECRET_KEY` with S3 ldap secrete key in encrypted form. Ex: `gAAAAABgZF7KOL5wqOwt_VpJ0B0tXHlsbfARqKldkiVtOeGpEjBq_Ws38qHHAo27zCPIKGSaXqSAgGXTzFJMZRTrXWWn6Pivsg==`
+     * Replace `TMPL_CSM_SECRET_KEY` with CSM secrete key in encrypted form.
+     * Replace `TMPL_SGIAM_SECRET_KEY` with S3 ldap secrete key in encrypted form.
    * Sample template for reference: [csm.init.tmpl.1-node.sample](https://raw.githubusercontent.com/Seagate/cortx-manager/EOS-18534/csm/conf/csm.init.tmpl.1-node.sample)
 
 # Cortx-manager mini Provisioning.
 
-Execute cortx-manager mini provisioning commands.
+Execute cortx-py-utils and cortx-manager mini provisioning commands.
 
 1. Post Install
 ```text
+$ /opt/seagate/cortx/utils/bin/utils_setup post_install --config json:///tmp/cortx-config-new
 $ /opt/seagate/cortx/csm/bin/csm_setup post_install --config json:///opt/seagate/cortx/csm/conf/csm.post_install.tmpl.1-node
 :PASS
 ```
@@ -103,6 +72,7 @@ $ /opt/seagate/cortx/csm/bin/csm_setup prepare --config json:///opt/seagate/cort
 ```
 3. Config
 ```text
+$ /opt/seagate/cortx/utils/bin/utils_setup config --config json:///tmp/cortx-config-new
 $ /opt/seagate/cortx/csm/bin/csm_setup config --config json:///opt/seagate/cortx/csm/conf/csm.config.tmpl.1-node
 :PASS
 ```
@@ -112,36 +82,16 @@ $ /opt/seagate/cortx/csm/bin/csm_setup init --config json:///opt/seagate/cortx/c
 :PASS
 ```
 
-# Enable and Start CORTX manager
+# Start and Test Cortx-manager service
 
 1. Run Cortx-Manager using the Following Command:
-
 ```Text
-# systemctl enable csm_agent
-# systemctl start csm_agent
+$ systemctl enable csm_agent
+$ systemctl start csm_agent
 ```
-# Running Test for CSM
 
-1. CSM test in mini-provisioner can be executed via csm setup command as:
+2. Execute Cortx-manager test phase:
 ```text
-$ csm_setup test
-```
-Help Section of the Following Command is Given below as follows.
-
-```text
-$ csm_setup test -h
-usage: csm_setup test [-h] [-t T] [-f F] [-l L] [-o O]
-
-optional arguments:
-  -h, --help  show this help message and exit
-  -t T        Plan File Name that needs to be Executed.
-  -f F        Path of args.yaml.
-  -l L        Path for log file.
-  -o O        Print final result in file return fail if any one of test failed.
-
-```
-e.g
-```text
-[root@VM ~]# sudo csm_setup test -t /opt/seagate/cortx/csm/test/plans/self_test.pln -f /opt/seagate/cortx/csm/test/test_data/args.yaml -l /tmp/csm_test -o /tmp/test.out
-:PASS
+$ /opt/seagate/cortx/csm/bin/csm_setup test -t /opt/seagate/cortx/csm/test/plans/self_test.pln -f /opt/seagate/cortx/csm/test/test_data/args.yaml -l /tmp/csm_test 
+PASS
 ```
