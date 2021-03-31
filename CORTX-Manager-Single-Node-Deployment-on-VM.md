@@ -77,7 +77,7 @@ ssc-vm-2345.colo.seagate.com
    * Sample template for reference: [csm.config.tmpl.1-node.sample](https://raw.githubusercontent.com/Seagate/cortx-manager/EOS-18534/csm/conf/csm.config.tmpl.1-node.sample)
 
     d. `init`
-   * Template file path: `/opt/seagate/cortx/csm/conf/csm.config.tmpl.1-node`
+   * Template file path: `/opt/seagate/cortx/csm/conf/csm.init.tmpl.1-node`
    * Replace template feilds with their corresponding values:
      * Replace `TMPL_MACHINE_ID` with machine-id of node. Obtain by executing `$ cat /etc/machine-id` on node.
      * Replace `TMPL_SERVER_NAME` with server name of node Ex- `srvnode-1`
