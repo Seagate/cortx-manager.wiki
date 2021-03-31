@@ -4,9 +4,9 @@
 
 2. Install Cortx-manager and required cortx components. Refer wiki [Install Required Cortx Software](https://github.com/Seagate/cortx-manager/wiki/Install-required-Cortx-components)
 
-3. Follow Pre-requisite steps for Cortx-py-utils mini provisioning steps. Refer wiki [Cortx-py-utils mini provisioning pre-requisites](https://github.com/Seagate/cortx-utils/wiki/%22cortx-py-utils%22-single-node-manual-provisioning#pre-requisites)
+3. Follow Pre-requisite for Cortx-py-utils mini provisioning steps. Refer wiki [Cortx-py-utils mini provisioning pre-requisites](https://github.com/Seagate/cortx-utils/wiki/%22cortx-py-utils%22-single-node-manual-provisioning#pre-requisites)
 
-4. Generate cortx-py-utils config json file (/tmp/cortx-config-new). Refer wiki [here](Cortx-py-utils-single-node-manual-provisioning)
+4. Generate cortx-py-utils configuration templates. Refer wiki [here](https://github.com/Seagate/cortx-utils/wiki/%22cortx-py-utils%22-single-node-manual-provisioning#confstore-keys-accessed-by-cortx-py-utils-provisioning)
 
 5. Fetch Machine Id and Hostname of VM using Following Command:
 
@@ -61,25 +61,21 @@ Execute cortx-py-utils and cortx-manager mini provisioning commands.
 
 1. Post Install
 ```text
-$ /opt/seagate/cortx/utils/bin/utils_setup post_install --config json:///tmp/cortx-config-new
+$ /opt/seagate/cortx/utils/bin/utils_setup post_install --config json:///opt/seagate/cortx/utils/conf/utils.post_install.tmpl.1-node
 $ /opt/seagate/cortx/csm/bin/csm_setup post_install --config json:///opt/seagate/cortx/csm/conf/csm.post_install.tmpl.1-node
-:PASS
 ```
 2. Prepare
 ```text
 $ /opt/seagate/cortx/csm/bin/csm_setup prepare --config json:///opt/seagate/cortx/csm/conf/csm.prepare.tmpl.1-node
-:PASS
 ```
 3. Config
 ```text
-$ /opt/seagate/cortx/utils/bin/utils_setup config --config json:///tmp/cortx-config-new
+$ /opt/seagate/cortx/utils/bin/utils_setup config --config json:///opt/seagate/cortx/utils/conf/utils.config.tmpl.1-node
 $ /opt/seagate/cortx/csm/bin/csm_setup config --config json:///opt/seagate/cortx/csm/conf/csm.config.tmpl.1-node
-:PASS
 ```
 4. Init
 ```text
 $ /opt/seagate/cortx/csm/bin/csm_setup init --config json:///opt/seagate/cortx/csm/conf/csm.init.tmpl.1-node
-:PASS
 ```
 
 # Start and Test Cortx-manager service
