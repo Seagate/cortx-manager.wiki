@@ -6,7 +6,7 @@
 
 2. Install Cortx-manager and required cortx components on each of 3-node. Refer wiki [Install Required Cortx Software](https://github.com/Seagate/cortx-manager/wiki/Install-required-Cortx-components)
 
-3. Follow Pre-requisite and Generate cortx-py-utils configuration templates for Cortx-py-utils mini provisioning steps. Refer wiki [Cortx-py-utils mini provisioning pre-requisites](https://github.com/Seagate/cortx-utils/wiki/cortx-py-utils-multi-node-provisioning:-Manual)
+3. Follow Pre-requisite and Generate cortx-py-utils configuration templates for Cortx-py-utils mini provisioning steps. Refer wiki [Cortx-py-utils mini provisioning](https://github.com/Seagate/cortx-utils/wiki/cortx-py-utils-multi-node-provisioning:-Manual)
 
 4. Fetch Machine Id and Hostname of VM using following command on each of 3-node:
 
