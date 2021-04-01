@@ -6,7 +6,7 @@
 
 3. Follow Pre-requisite for Cortx-py-utils mini provisioning (Refer wiki [here](https://github.com/Seagate/cortx-utils/wiki/%22cortx-py-utils%22-single-node-manual-provisioning#pre-requisites)) and 
 
-4. Generate cortx-py-utils configuration templates for Cortx-py-utils mini provisioning steps. (Refer wiki [here]https://github.com/Seagate/cortx-manager/wiki/Generate-cortx-py-utils-configuration-templates-for-1-node-and-3-node))
+4. Generate cortx-py-utils configuration templates for Cortx-py-utils mini provisioning steps. (Refer wiki [here]https://github.com/Seagate/cortx-manager/wiki/Generate-cortx-py-utils-configuration-templates-for-1-node-and-3-node)
 
 4. Fetch Machine Id and Hostname of VM using Following Command:
 
