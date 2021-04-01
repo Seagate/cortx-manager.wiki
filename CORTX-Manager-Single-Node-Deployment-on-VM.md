@@ -4,7 +4,7 @@
 
 2. Install Cortx-manager and required cortx components. Refer wiki [Install Required Cortx Software](https://github.com/Seagate/cortx-manager/wiki/Install-required-Cortx-components)
 
-3. Follow Pre-requisite (Refer wiki [here](https://github.com/Seagate/cortx-utils/wiki/%22cortx-py-utils%22-single-node-manual-provisioning#sample-json-file-representing-confstore-keys)) and Generate cortx-py-utils configuration templates for Cortx-py-utils mini provisioning steps. (Refer wiki [here](https://github.com/Seagate/cortx-utils/wiki/%22cortx-py-utils%22-single-node-manual-provisioning#sample-json-file-representing-confstore-keys))
+3. Follow Pre-requisite (Refer wiki [here](https://github.com/Seagate/cortx-utils/wiki/%22cortx-py-utils%22-single-node-manual-provisioning#pre-requisites)) and Generate cortx-py-utils configuration templates for Cortx-py-utils mini provisioning steps. (Refer wiki [here](https://github.com/Seagate/cortx-utils/wiki/%22cortx-py-utils%22-single-node-manual-provisioning#sample-json-file-representing-confstore-keys))
 
 4. Fetch Machine Id and Hostname of VM using Following Command:
 
