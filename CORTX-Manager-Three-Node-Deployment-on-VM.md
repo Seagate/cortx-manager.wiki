@@ -2,7 +2,7 @@
 
 # Pre-Requisites Installation:
 
-1. Setup and Install third party software on each of 3-node : Refer wiki [Setup and Install third party software](https://github.com/Seagate/cortx-manager/wiki/Setup-Elasticsearch-service-and-Consul-Service-for-1-node-and-3-node#1-node-setup)
+1. Setup and Install third party software on each of 3-node : Refer wiki [Setup and Install third party software](https://github.com/Seagate/cortx-manager/wiki/Install-and-Setup-Third-party-Software)
 
 2. Install Cortx-manager and required cortx components on each of 3-node. Refer wiki [Install Required Cortx Software](https://github.com/Seagate/cortx-manager/wiki/Install-required-Cortx-components)
 
