@@ -2,7 +2,7 @@
 
 ### post_install
 * Template file path: `/opt/seagate/cortx/utils/conf/utils.post_install.tmpl.1-node` 
-* Replace "<server-FQDN>" with hostname of node. Sample template will look like:
+* Replace "\<server-FQDN\>" with hostname of node. Sample template will look like:
   ```Json
   {
    "cortx": {
@@ -19,7 +19,7 @@
   ```
 ### config
 * Template file path: `/opt/seagate/cortx/utils/conf/utils.config.tmpl.1-node` 
-* Replace "<server-FQDN>" with hostname of node. Sample template will look like :
+* Replace "\<server-FQDN\>" with hostname of node. Sample template will look like :
   ```Json
   {
    "cortx": {
