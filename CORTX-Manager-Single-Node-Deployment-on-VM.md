@@ -4,7 +4,7 @@
 
 2. Install Cortx-manager and required cortx components. Refer wiki [Install Required Cortx Software](https://github.com/Seagate/cortx-manager/wiki/Install-required-Cortx-components)
 
-3. Follow Pre-requisite for Cortx-py-utils mini provisioning (Refer wiki [here](https://github.com/Seagate/cortx-utils/wiki/%22cortx-py-utils%22-single-node-manual-provisioning#pre-requisites)) and 
+3. Follow Pre-requisite for Cortx-py-utils mini provisioning (Refer wiki [here](https://github.com/Seagate/cortx-utils/wiki/%22cortx-py-utils%22-single-node-manual-provisioning#pre-requisites)) 
 
 4. Generate cortx-py-utils configuration templates for Cortx-py-utils mini provisioning steps. (Refer wiki [here](https://github.com/Seagate/cortx-manager/wiki/Generate-cortx-py-utils-configuration-templates-for-1-node-and-3-node))
 
@@ -18,13 +18,13 @@
 
     a. `post_install`
    * Template file path: `/opt/seagate/cortx/csm/conf/csm.post_install.tmpl.1-node`
-   * Replace template feilds with their corresponding values:
+   * Replace template fields with their corresponding values:
      * Replace `TMPL_MACHINE_ID` with machine-id of node. Refer Step 5.
    * Sample template for reference: [csm.post_install.tmpl.1-node.sample](https://raw.githubusercontent.com/Seagate/cortx-manager/EOS-18534/csm/conf/csm.post_install.tmpl.1-node.sample)
 
     b. `prepare`
    * Template file path: `/opt/seagate/cortx/csm/conf/csm.prepare.tmpl.1-node`
-   * Replace template feilds with their corresponding values:
+   * Replace template fields with their corresponding values:
      * Replace `TMPL_MACHINE_ID` with machine-id of node. Refer Step 5.
      * Replace `TMPL_SERVER_NAME` with server name of node Ex- `srvnode-1`
      * Replace `TMPL_SERVER_HOSTNAME` with server hostname of node. Refer Step 5.
@@ -35,7 +35,7 @@
 
     c. `config`
    * Template file path: `/opt/seagate/cortx/csm/conf/csm.config.tmpl.1-node`
-   * Replace template feilds with their corresponding values:
+   * Replace template fields with their corresponding values:
      * Replace `TMPL_MACHINE_ID` with machine-id of node. Refer Step 5.
      * Replace `TMPL_SERVER_NAME` with server name of node Ex- `srvnode-1`
      * Replace `TMPL_SERVER_HOSTNAME` with server hostname of node. Refer Step 5.
@@ -46,7 +46,7 @@
 
     d. `init`
    * Template file path: `/opt/seagate/cortx/csm/conf/csm.init.tmpl.1-node`
-   * Replace template feilds with their corresponding values:
+   * Replace template fields with their corresponding values:
      * Replace `TMPL_MACHINE_ID` with machine-id of node. Refer Step 5.
      * Replace `TMPL_SERVER_NAME` with server name of node Ex- `srvnode-1`
      * Replace `TMPL_SERVER_HOSTNAME` with server hostname of node. Refer Step 5.
