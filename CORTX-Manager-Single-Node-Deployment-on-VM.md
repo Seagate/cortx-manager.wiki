@@ -15,7 +15,7 @@
 > `$ hostname`
 
 6. Generate encrypted password.
-> python3 -W"ignore" -c  "from cortx.utils.security.cipher import Cipher; key = Cipher.generate_key('bae4b468-565d-49df-9495-a43a5d89babc','system');print(Cipher.encrypt(key, b'Seagate@1'))"
+> python3 -W "ignore" -c  "from cortx.utils.security.cipher import Cipher; key = Cipher.generate_key('bae4b468-565d-49df-9495-a43a5d89babc','system');print((Cipher.encrypt(key, b'Seagate@1')).decode('utf-8'))"
 
 7. Update configuration templates for each phase as given below:
 
