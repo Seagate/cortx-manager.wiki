@@ -14,7 +14,10 @@
 
 > `$ hostname`
 
-6. Update configuration templates for each phase as given below:
+5. Generate encrypted password.
+> python3 -W"ignore" -c  "from cortx.utils.security.cipher import Cipher; key = Cipher.generate_key('bae4b468-565d-49df-9495-a43a5d89babc','system'); print(Cipher.encrypt(key, b'Seagate@1'))"
+
+7. Update configuration templates for each phase as given below:
 
     a. `post_install`
    * Template file path: `/opt/seagate/cortx/csm/conf/csm.post_install.tmpl.1-node`
@@ -29,8 +32,8 @@
      * Replace `TMPL_SERVER_NAME` with server name of node Ex- `srvnode-1`
      * Replace `TMPL_SERVER_HOSTNAME` with server hostname of node. Refer Step 5.
      * Replace `TMPL_CLUSTER_ID` with UUID of node. 
-     * Replace `TMPL_CSM_SECRET_KEY` with CSM secrete key in encrypted form.
-     * Replace `TMPL_SGIAM_SECRET_KEY` with S3 ldap secrete key in encrypted form.
+     * Replace `TMPL_CSM_SECRET_KEY` with CSM secrete key in encrypted form. Step 6
+     * Replace `TMPL_SGIAM_SECRET_KEY` with S3 ldap secrete key in encrypted form. Step 6
    * Sample template for reference: [csm.prepare.tmpl.1-node.sample](https://raw.githubusercontent.com/Seagate/cortx-manager/EOS-18534/csm/conf/csm.prepare.tmpl.1-node.sample)
 
     c. `config`
@@ -40,8 +43,8 @@
      * Replace `TMPL_SERVER_NAME` with server name of node Ex- `srvnode-1`
      * Replace `TMPL_SERVER_HOSTNAME` with server hostname of node. Refer Step 5.
      * Replace `TMPL_CLUSTER_ID` with UUID of node. Ex: `bae4b468-565d-49df-9495-a43a5d89babc`
-     * Replace `TMPL_CSM_SECRET_KEY` with CSM secrete key in encrypted form.
-     * Replace `TMPL_SGIAM_SECRET_KEY` with S3 ldap secrete key in encrypted form.
+     * Replace `TMPL_CSM_SECRET_KEY` with CSM secrete key in encrypted form. Step 6
+     * Replace `TMPL_SGIAM_SECRET_KEY` with S3 ldap secrete key in encrypted form. Step 6
    * Sample template for reference: [csm.config.tmpl.1-node.sample](https://raw.githubusercontent.com/Seagate/cortx-manager/EOS-18534/csm/conf/csm.config.tmpl.1-node.sample)
 
     d. `init`
@@ -51,8 +54,8 @@
      * Replace `TMPL_SERVER_NAME` with server name of node Ex- `srvnode-1`
      * Replace `TMPL_SERVER_HOSTNAME` with server hostname of node. Refer Step 5.
      * Replace `TMPL_CLUSTER_ID` with UUID of node. Ex: `bae4b468-565d-49df-9495-a43a5d89babc`
-     * Replace `TMPL_CSM_SECRET_KEY` with CSM secrete key in encrypted form.
-     * Replace `TMPL_SGIAM_SECRET_KEY` with S3 ldap secrete key in encrypted form.
+     * Replace `TMPL_CSM_SECRET_KEY` with CSM secrete key in encrypted form. Step 6
+     * Replace `TMPL_SGIAM_SECRET_KEY` with S3 ldap secrete key in encrypted form. Step 6
    * Sample template for reference: [csm.init.tmpl.1-node.sample](https://raw.githubusercontent.com/Seagate/cortx-manager/EOS-18534/csm/conf/csm.init.tmpl.1-node.sample)
 
 # Cortx-manager mini Provisioning.
