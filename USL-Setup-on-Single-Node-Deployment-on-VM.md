@@ -18,9 +18,20 @@
 
 5. Provide proper permissions to certificates created at step 4.
 
-> chown cortxub:cortxub /var/csm/tls/
+> chown -R cortxub:cortxub /var/csm/tls/
 
 > chmod 700 /var/csm/tls/ && chmod 600 /var/csm/tls/*
 
 6. Update configuration templates for each phase as given below:
 
+WIP
+
+7. Execute usl_setup mini provisioning steps
+
+> usl_setup post_install --config json:///opt/seagate/cortx/csm/conf/usl.post_install.tmpl.1-node
+
+> usl_setup prepare --config json:///opt/seagate/cortx/csm/conf/usl.prepare.tmpl.1-node
+
+> usl_setup config --config json:///opt/seagate/cortx/csm/conf/usl.config.tmpl.1-node
+
+> usl_setup init --config json:///opt/seagate/cortx/csm/conf/usl.init.tmpl.1-node
