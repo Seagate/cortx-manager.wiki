@@ -29,7 +29,7 @@
    * Replace template fields with their corresponding values:
      * Replace `TMPL_MACHINE_ID` with machine-id of node. Refer Step 5.
      * Replace `TMPL_ENCLOSURE_ID` with enclosure id of node. Refer Step 6.
-   * Sample template for reference: [csm.post_install.tmpl.1-node.sample](https://raw.githubusercontent.com/Seagate/cortx-manager/EOS-18534/csm/conf/csm.post_install.tmpl.1-node.sample)
+   * Sample template for reference: [csm.post_install.tmpl.1-node.sample](https://raw.githubusercontent.com/Seagate/cortx-manager/main/csm/conf/csm.post_install.tmpl.1-node.sample)
 
     b. `prepare`
    * Template file path: `/opt/seagate/cortx/csm/conf/csm.prepare.tmpl.1-node`
@@ -41,7 +41,7 @@
      * Replace `TMPL_CLUSTER_ID` with UUID of node. 
      * Replace `TMPL_CSM_SECRET_KEY` with CSM secrete key in encrypted form. Refer Step 7
      * Replace `TMPL_SGIAM_SECRET_KEY` with S3 ldap secrete key in encrypted form. Refer Step 7
-   * Sample template for reference: [csm.prepare.tmpl.1-node.sample](https://raw.githubusercontent.com/Seagate/cortx-manager/EOS-18534/csm/conf/csm.prepare.tmpl.1-node.sample)
+   * Sample template for reference: [csm.prepare.tmpl.1-node.sample](https://raw.githubusercontent.com/Seagate/cortx-manager/main/csm/conf/csm.prepare.tmpl.1-node.sample)
 
     c. `config`
    * Template file path: `/opt/seagate/cortx/csm/conf/csm.config.tmpl.1-node`
@@ -53,7 +53,7 @@
      * Replace `TMPL_CLUSTER_ID` with UUID of node. Ex: `bae4b468-565d-49df-9495-a43a5d89babc`
      * Replace `TMPL_CSM_SECRET_KEY` with CSM secrete key in encrypted form. Refer Step 7
      * Replace `TMPL_SGIAM_SECRET_KEY` with S3 ldap secrete key in encrypted form. Refer Step 7
-   * Sample template for reference: [csm.config.tmpl.1-node.sample](https://raw.githubusercontent.com/Seagate/cortx-manager/EOS-18534/csm/conf/csm.config.tmpl.1-node.sample)
+   * Sample template for reference: [csm.config.tmpl.1-node.sample](https://raw.githubusercontent.com/Seagate/cortx-manager/main/csm/conf/csm.config.tmpl.1-node.sample)
 
     d. `init`
    * Template file path: `/opt/seagate/cortx/csm/conf/csm.init.tmpl.1-node`
@@ -65,7 +65,7 @@
      * Replace `TMPL_CLUSTER_ID` with UUID of node. Ex: `bae4b468-565d-49df-9495-a43a5d89babc`
      * Replace `TMPL_CSM_SECRET_KEY` with CSM secrete key in encrypted form. Refer Step 7
      * Replace `TMPL_SGIAM_SECRET_KEY` with S3 ldap secrete key in encrypted form. Refer Step 7
-   * Sample template for reference: [csm.init.tmpl.1-node.sample](https://raw.githubusercontent.com/Seagate/cortx-manager/EOS-18534/csm/conf/csm.init.tmpl.1-node.sample)
+   * Sample template for reference: [csm.init.tmpl.1-node.sample](https://raw.githubusercontent.com/Seagate/cortx-manager/main/csm/conf/csm.init.tmpl.1-node.sample)
 
 # Cortx-manager mini Provisioning.
 
