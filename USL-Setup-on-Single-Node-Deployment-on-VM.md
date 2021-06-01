@@ -3,7 +3,9 @@
 1. Setup and Install third party software : Refer wiki [Setup and Install third party software](https://github.com/Seagate/cortx-manager/wiki/Install-and-Setup-Third-party-Software)
 
 2. Install UDS and dependent rpms. You can find these rpms in any latest stable or main builds.
+
 > rpm -i http://cortx-storage.colo.seagate.com/releases/cortx/github/stable/centos-7.8.2003/206/prod/cortx_iso/udx-discovery-0.1.2-3.el7.x86_64.rpm
+
 > rpm -i http://cortx-storage.colo.seagate.com/releases/cortx/github/stable/centos-7.8.2003/206/prod/cortx_iso/uds-pyi-1.3.0-1.r10.el7.x86_64.rpm
 
 3. Fetch Machine ID of VM using Following Command:
