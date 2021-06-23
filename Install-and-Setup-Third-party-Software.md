@@ -39,7 +39,7 @@ node.max_local_storage_nodes: 3
 ######## End OpenDistro for Elasticsearch Security Demo Configuration ########
 ```
 
-3. Add following set of configurations to
+3. Add following set of configurations to elasticsearch.yml.(path: `/etc/elasticsearch/elasticsearch.yml` )
 
 ```
 cluster.name: odfe-cluster
