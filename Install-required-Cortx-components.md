@@ -1,7 +1,7 @@
 ## If you have Custom-Ci build generated
 1. Add cortx repos to yum-config-manager (Build link may get change)
 ```
-$ yum-config-manager --add-repo http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/centos-7.8.2003/custom-build-946/cortx_iso/
+$ yum-config-manager --add-repo http://cortx-storage.colo.seagate.com/releases/cortx/github/stable/centos-7.8.2003/269/prod/cortx_iso/
 ```
 2. Install `cortx-csm_agent`, `cortx-csm_web`, `cortx-cli`, `cortx-py-utils`, `python36-cortx-prvsnr` using yum command.
 
